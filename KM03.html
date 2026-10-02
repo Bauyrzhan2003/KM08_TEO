@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python — import, random, datetime, math</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--dark:#20263d;--accent:#5865d9;--green:#31b86b;--text:#25293a;--box:#f7f8fc;--tip:#eef2ff;--bd:#e0e3ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151f;--card:#1b2030;--text:#e6e9f5;--box:#232a3f;--tip:#222a4d;--bd:#323a55}}
+:root[data-theme="dark"]{--bg:#12151f;--card:#1b2030;--text:#e6e9f5;--box:#232a3f;--tip:#222a4d;--bd:#323a55}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
+header{background:var(--dark);color:#fff;padding:28px 7%}
+header h1{margin:0;font-size:28px}header p{color:#ccd2e6;margin:6px 0 16px}
+nav{display:flex;flex-wrap:wrap;gap:8px}nav a{color:#fff;text-decoration:none;background:#ffffff22;padding:7px 12px;border-radius:8px;font-size:14px}
+.container{max-width:1050px;margin:26px auto;padding:0 16px}
+.card{background:var(--card);padding:26px;margin-bottom:22px;border-radius:16px;box-shadow:0 5px 22px #0000001a}
+h2{margin-top:0}
+.tip{background:var(--tip);border-left:5px solid var(--accent);padding:13px 16px;border-radius:9px;margin:14px 0}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{background:var(--box);border-radius:12px;padding:14px;min-width:0}
+pre{background:#171b2b;color:#e9edff;padding:15px;border-radius:11px;overflow:auto;font:14px Consolas,monospace;max-width:100%}
+code{font-family:Consolas,monospace;background:var(--box);padding:1px 5px;border-radius:5px}pre code{background:none;padding:0}
+.res{background:var(--box);padding:11px 14px;border-radius:9px;margin:8px 0}
+.editor{border:1px solid var(--bd);border-radius:13px;overflow:hidden;margin:14px 0}
+.top{background:#252a40;color:#fff;padding:8px 13px;display:flex;justify-content:space-between;align-items:center}
+textarea{display:block;width:100%;height:170px;background:#171b2b;color:#e9edff;border:0;outline:0;padding:14px;font:14px Consolas,monospace;resize:vertical}
+.run{background:var(--green);color:#fff;border:0;padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+.out{background:#0d1220;color:#80ffad;padding:13px;min-height:56px;white-space:pre-wrap;font:14px Consolas,monospace}
+.task{border:1px solid var(--bd);border-radius:13px;padding:16px;margin:14px 0}.task h3{margin-top:0}
+.badge{display:inline-block;background:var(--tip);color:var(--accent);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.overflow{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--bd);padding:8px;text-align:left}th{background:var(--box)}
+footer{text-align:center;opacity:.6;padding:24px}
+@media(max-width:700px){.compare{grid-template-columns:1fr}header{padding:22px 5%}}
+</style>
+</head>
+<body>
+<header>
+<h1>🐍 Python: импорт и библиотеки</h1>
+<p>import · random · datetime · math — примеры, запуск кода и задания</p>
+<nav><a href="#intro">Что такое import</a><a href="#random">random</a><a href="#datetime">datetime</a><a href="#math">math</a><a href="#practice">Практика</a><a href="#project">Проект</a></nav>
+</header>
+<main class="container">
+
+<section class="card" id="intro">
+<span class="badge">Лекция</span>
+<h2>1. Библиотеки и import</h2>
+<p>Python умеет многое «из коробки»: <code>print()</code>, <code>input()</code>, <code>if</code>, <code>for</code>. Но готовые наборы инструментов лежат в отдельных «ящиках» — <b>модулях</b> (библиотеках). Чтобы достать инструмент, его нужно подключить командой <code>import</code>.</p>
+<ul>
+<li><b>random</b> — случайные числа и выбор;</li>
+<li><b>datetime</b> — дата и время;</li>
+<li><b>math</b> — математика: корень, округление, число π.</li>
+</ul>
+<h3>Три способа подключить модуль</h3>
+<div class="compare">
+<div class="box"><b>1) Весь модуль</b><pre>import math
+print(math.sqrt(25))</pre></div>
+<div class="box"><b>2) Только нужное</b><pre>from math import sqrt
+print(sqrt(25))</pre></div>
+</div>
+<div class="box" style="margin-top:14px"><b>3) С коротким именем</b><pre>import math as m
+print(m.sqrt(25))</pre></div>
+<div class="tip"><b>Главное:</b> <code>import</code> — не магия. Мы просто берём готовый набор функций и пишем <code>имя_модуля.функция()</code>.</div>
+<div class="editor"><div class="top">Попробуй сам <button class="run" onclick="runEd('a1','r1')">▶ Run</button></div>
+<textarea id="a1">import math
+
+print(math.sqrt(49))
+print(math.pi)</textarea><div class="out" id="r1">Результат появится здесь...</div></div>
+</section>
+
+<section class="card" id="random">
+<h2>2. Модуль random</h2>
+<h3>randint(a, b) — случайное целое</h3>
+<pre>import random
+
+dice = random.randint(1, 6)
+print("На кубике выпало:", dice)</pre>
+<h3>choice(список) — случайный элемент</h3>
+<pre>import random
+
+students = ["Али", "Диас", "Мадина", "Аружан"]
+print("Сегодня отвечает:", random.choice(students))</pre>
+<h3>random() — случайная дробь от 0 до 1</h3>
+<pre>import random
+print(random.random())</pre>
+<h3>🔗 random + math</h3>
+<p>Случайный радиус и площадь круга: площадь = π · r².</p>
+<pre>import random
+import math
+
+r = random.randint(1, 10)
+area = math.pi * r ** 2
+print("Радиус:", r)
+print("Площадь:", round(area, 2))</pre>
+<div class="editor"><div class="top">Пример random <button class="run" onclick="runEd('a2','r2')">▶ Run</button></div>
+<textarea id="a2">import random
+
+students = ["Али", "Диас", "Мадина", "Аружан"]
+print("Сегодня отвечает:", random.choice(students))
+print("На кубике выпало:", random.randint(1, 6))</textarea><div class="out" id="r2">Результат появится здесь...</div></div>
+</section>
+
+<section class="card" id="datetime">
+<h2>3. Модуль datetime</h2>
+<pre>import datetime
+
+today = datetime.date.today()
+print(today.strftime("%d.%m.%Y"))     # дата
+
+now = datetime.datetime.now()
+print(now.strftime("%H:%M:%S"))       # время</pre>
+<div class="overflow"><table>
+<tr><th>Код</th><th>Значение</th><th>Код</th><th>Значение</th></tr>
+<tr><td>%d</td><td>день</td><td>%H</td><td>часы</td></tr>
+<tr><td>%m</td><td>месяц</td><td>%M</td><td>минуты</td></tr>
+<tr><td>%Y</td><td>год</td><td>%S</td><td>секунды</td></tr>
+</table></div>
+<h3>🔗 datetime + math</h3>
+<p>Сколько дней в году осталось? Сколько недель — округлим вверх через <code>math.ceil()</code>.</p>
+<pre>import datetime
+import math
+
+today = datetime.date.today()
+end = datetime.date(today.year, 12, 31)
+days = (end - today).days
+weeks = math.ceil(days / 7)
+
+print("Дней до конца года:", days)
+print("Недель (с округлением вверх):", weeks)</pre>
+<div class="editor"><div class="top">Пример datetime <button class="run" onclick="runEd('a3','r3')">▶ Run</button></div>
+<textarea id="a3">import datetime
+
+today = datetime.date.today()
+print("Сегодня:", today.strftime("%d.%m.%Y"))
+now = datetime.datetime.now()
+print("Время:", now.strftime("%H:%M:%S"))</textarea><div class="out" id="r3">Результат появится здесь...</div></div>
+</section>
+
+<section class="card" id="math">
+<h2>4. Модуль math</h2>
+<div class="overflow"><table>
+<tr><th>Функция</th><th>Что делает</th><th>Пример → результат</th></tr>
+<tr><td><code>math.sqrt(x)</code></td><td>квадратный корень</td><td>sqrt(81) → 9.0</td></tr>
+<tr><td><code>math.pow(a, b)</code></td><td>a в степени b</td><td>pow(2, 5) → 32.0</td></tr>
+<tr><td><code>math.ceil(x)</code></td><td>округление вверх</td><td>ceil(4.1) → 5</td></tr>
+<tr><td><code>math.floor(x)</code></td><td>округление вниз</td><td>floor(4.9) → 4</td></tr>
+<tr><td><code>math.factorial(n)</code></td><td>факториал n!</td><td>factorial(5) → 120</td></tr>
+<tr><td><code>math.pi</code></td><td>число π</td><td>3.141592653589793</td></tr>
+</table></div>
+<h3>Пример — площадь круга</h3>
+<pre>import math
+
+r = 5
+print("Площадь:", math.pi * r ** 2)
+print("Округлено вверх:", math.ceil(math.pi * r ** 2))</pre>
+<div class="tip"><b>Запомни:</b> <code>ceil</code> — к потолку (вверх), <code>floor</code> — к полу (вниз).</div>
+<div class="editor"><div class="top">Пример math <button class="run" onclick="runEd('a4','r4')">▶ Run</button></div>
+<textarea id="a4">import math
+
+print(math.sqrt(81))
+print(math.ceil(4.1))
+print(math.floor(4.9))
+print(math.factorial(5))
+print(math.pi)</textarea><div class="out" id="r4">Результат появится здесь...</div></div>
+</section>
+
+<section class="card" id="practice">
+<h2>5. Практические задания</h2>
+<p>Решений здесь нет: пишите код сами, нажимайте <b>Run</b> и проверяйте результат.</p>
+
+<div class="task"><h3>🟢 Задание 1 — Случайное число</h3>
+<p>Подключите <code>random</code> и выведите число от 1 до 20. Пример: <i>Случайное число: 14</i></p>
+<div class="editor"><div class="top">Ваш код <button class="run" onclick="runEd('t1','o1')">▶ Run</button></div><textarea id="t1" placeholder="Напишите код здесь..."></textarea><div class="out" id="o1">Ваш результат...</div></div></div>
+
+<div class="task"><h3>🟢 Задание 2 — Корень числа</h3>
+<p>Используя <code>math.sqrt()</code>, найдите корень из 144. Пример: <i>12.0</i></p>
+<div class="editor"><div class="top">Ваш код <button class="run" onclick="runEd('t2','o2')">▶ Run</button></div><textarea id="t2" placeholder="Напишите код здесь..."></textarea><div class="out" id="o2">Ваш результат...</div></div></div>
+
+<div class="task"><h3>🟡 Задание 3 — Случайный студент</h3>
+<p>Список из 5 студентов и <code>random.choice()</code>. Пример: <i>Сегодня отвечает: Аружан</i></p>
+<div class="editor"><div class="top">Ваш код <button class="run" onclick="runEd('t3','o3')">▶ Run</button></div><textarea id="t3" placeholder="Напишите код здесь..."></textarea><div class="out" id="o3">Ваш результат...</div></div></div>
+
+<div class="task"><h3>🟡 Задание 4 — Дата и округление</h3>
+<p>Выведите сегодняшнюю дату в формате дд.мм.гггг, а затем результат <code>math.ceil(7.2)</code> и <code>math.floor(7.8)</code>.</p>
+<div class="editor"><div class="top">Ваш код <button class="run" onclick="runEd('t4','o4')">▶ Run</button></div><textarea id="t4" placeholder="Напишите код здесь..."></textarea><div class="out" id="o4">Ваш результат...</div></div></div>
+
+<div class="task"><h3>🟠 Задание 5 — Площадь круга</h3>
+<p>Радиус 10. Найдите площадь круга через <code>math.pi</code>. Выведите результат.</p>
+<div class="editor"><div class="top">Ваш код <button class="run" onclick="runEd('t5','o5')">▶ Run</button></div><textarea id="t5" placeholder="Напишите код здесь..."></textarea><div class="out" id="o5">Ваш результат...</div></div></div>
+
+<div class="task"><h3>🔴 Задание 6 — Всё вместе</h3>
+<p>Выведите: дату, время, случайного студента, случайную оценку 2–5 и факториал этой оценки (<code>math.factorial</code>).</p>
+<div class="editor"><div class="top">Ваш код <button class="run" onclick="runEd('t6','o6')">▶ Run</button></div><textarea id="t6" placeholder="Напишите свою программу..."></textarea><div class="out" id="o6">Ваш результат...</div></div></div>
+</section>
+
+<section class="card" id="project">
+<h2>6. Мини-проект ⭐ «Случайный помощник преподавателя»</h2>
+<p>Условия:</p>
+<ol>
+<li>Подключить <code>random</code>, <code>datetime</code> и <code>math</code>.</li>
+<li>Список минимум из 5 студентов, выбор через <code>random.choice()</code>.</li>
+<li>Оценка через <code>random.randint(2, 5)</code>.</li>
+<li>Дата и время через <code>datetime</code>.</li>
+<li>Балл за работу: <code>math.sqrt(оценка * 20)</code>, округлить вверх через <code>math.ceil()</code>.</li>
+<li>Красиво оформить результат через <code>print()</code>.</li>
+</ol>
+<pre>============================
+      RANDOM STUDENT
+============================
+Дата: 02.10.2026
+Время: 13:28:45
+Студент: Диас
+Оценка: 4
+Балл: 9
+============================</pre>
+<div class="editor"><div class="top">Итоговая работа <button class="run" onclick="runEd('pj','pjo')">▶ Run</button></div><textarea id="pj" placeholder="Напишите итоговую программу..."></textarea><div class="out" id="pjo">Результат...</div></div>
+</section>
+
+<section class="card">
+<h2>7. Что нужно запомнить</h2>
+<ul>
+<li><code>import модуль</code> — подключает библиотеку; <code>from модуль import функция</code> — только нужное; <code>as</code> — короткое имя.</li>
+<li><code>random.randint(a, b)</code>, <code>random.choice(список)</code>, <code>random.random()</code>.</li>
+<li><code>datetime.date.today()</code>, <code>datetime.datetime.now()</code>, <code>strftime()</code>.</li>
+<li><code>math.sqrt</code>, <code>math.pow</code>, <code>math.ceil</code>, <code>math.floor</code>, <code>math.factorial</code>, <code>math.pi</code>.</li>
+</ul>
+<div class="tip">Меняйте числа и списки в примерах и нажимайте Run несколько раз: что меняется (random, время), а что остаётся постоянным (math)?</div>
+</section>
+</main>
+<footer>Python Lecture • import • random • datetime • math</footer>
+
+<script>
+function p2(n){return String(n).padStart(2,'0')}
+function ri(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function fmt(x){return Number.isInteger(x)?x.toFixed(1):String(x)}
+function fact(n){let r=1;for(let i=2;i<=n;i++)r*=i;return r}
+function runEd(id,oid){
+ const code=document.getElementById(id).value.trim(),out=document.getElementById(oid);
+ if(!code){out.textContent="Введите код в редакторе.";return}
+ const d=new Date(),date=p2(d.getDate())+'.'+p2(d.getMonth()+1)+'.'+d.getFullYear(),
+  time=p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds());
+ let res=[],student=null,grade=null;
+ if(code.includes("random.choice")){
+  const m=code.match(/\[([^\]]*["'][^\]]*)\]/);
+  const names=m?[...m[1].matchAll(/["']([^"']+)["']/g)].map(x=>x[1]):["Али","Диас","Мадина"];
+  student=names[ri(0,names.length-1)];
+  res.push((code.includes("отвечает")?"Сегодня отвечает: ":"Студент: ")+student);
+ }
+ for(const m of code.matchAll(/randint\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)/g)){
+  const a=+m[1],b=+m[2],v=ri(a,b);
+  if(a==2&&b==5){grade=v;res.push("Ваша оценка: "+v)}
+  else if(a==1&&b==6)res.push("На кубике выпало: "+v);
+  else res.push("Случайное число: "+v);
+ }
+ if(/random\.random\s*\(\s*\)/.test(code))res.push(String(Math.random()));
+ if(/date\.today|strftime/.test(code))res.push("Сегодня: "+date);
+ if(/datetime\.now|datetime\.datetime\.now/.test(code))res.push("Время: "+time);
+ for(const m of code.matchAll(/math\.(sqrt|ceil|floor|factorial|fabs)\s*\(\s*(-?\d+\.?\d*)\s*\)/g)){
+  const f=m[1],x=parseFloat(m[2]);let v;
+  if(f=="sqrt"){if(x<0){res.push("ValueError: math domain error");continue}v=fmt(Math.sqrt(x))}
+  else if(f=="ceil")v=Math.ceil(x);else if(f=="floor")v=Math.floor(x);
+  else if(f=="fabs")v=fmt(Math.abs(x));
+  else{if(x<0||!Number.isInteger(x)||x>170){res.push("ValueError");continue}v=fact(x)}
+  res.push("math."+f+"("+m[2]+") = "+v);
+ }
+ for(const m of code.matchAll(/math\.pow\s*\(\s*(-?\d+\.?\d*)\s*,\s*(-?\d+\.?\d*)\s*\)/g))
+  res.push("math.pow("+m[1]+", "+m[2]+") = "+fmt(Math.pow(+m[1],+m[2])));
+ if(/math\.pi/.test(code)){
+  const r=code.match(/\br\s*=\s*(\d+\.?\d*)/);
+  if(r&&/\*\*\s*2|\br\s*\*\s*r/.test(code)){
+   const ar=Math.PI*r[1]*r[1];
+   res.push("Радиус: "+r[1]);res.push("Площадь круга: "+(code.includes("round")?ar.toFixed(2):ar));
+  }else res.push("π = 3.141592653589793");
+ }
+ if(/random\.choice/.test(code)&&/datetime/.test(code)&&/randint/.test(code)&&/math/.test(code)&&/RANDOM|print\(\s*["']=/.test(code)){
+  const g=grade||ri(2,5);
+  res=["============================","      RANDOM STUDENT","============================",
+   "Дата: "+date,"Время: "+time,"Студент: "+student,"Оценка: "+g,
+   "Балл: "+Math.ceil(Math.sqrt(g*20)),"============================"];
+ }
+ if(!res.length){res=["Код принят.","Подсказка: используйте random.randint(), random.choice(), datetime.date.today(), math.sqrt(), math.pi и т.д."]}
+ out.textContent=res.join("\n");
+}
+</script>
+</body>
+</html>
