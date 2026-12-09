@@ -1,0 +1,941 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Learning Lab</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6fc;
+  color: #202943;
+}
+
+/* HEADER */
+
+header {
+  height: 75px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  box-shadow: 0 2px 15px #00000008;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: #6255ed;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #39425c;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #6255ed;
+}
+
+.menu {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 25px;
+}
+
+/* HERO */
+
+.hero {
+  padding: 75px 8%;
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+  align-items: center;
+  gap: 30px;
+  background: linear-gradient(120deg,#eff0ff,#f9fbff);
+  overflow: hidden;
+}
+
+.tag {
+  color: #6255ed;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(38px,6vw,68px);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.hero h1 span {
+  color: #6255ed;
+}
+
+.hero p {
+  line-height: 1.8;
+  color: #717b93;
+  max-width: 480px;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 24px;
+  background: #6255ed;
+  color: white;
+  text-decoration: none;
+  border-radius: 9px;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  background: #4033bd;
+}
+
+/* DEVICE ANIMATION */
+
+.preview-area {
+  height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.device {
+  width: 390px;
+  height: 265px;
+  padding: 13px;
+  background: #202b48;
+  border: 5px solid #202b48;
+  border-radius: 18px;
+  box-shadow: 0 25px 55px #202b4835;
+  transition: all 1.1s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.device.tablet {
+  width: 255px;
+  height: 330px;
+  border-radius: 25px;
+}
+
+.device.mobile {
+  width: 155px;
+  height: 315px;
+  border-radius: 28px;
+  border-width: 6px;
+}
+
+.device-screen {
+  height: 100%;
+  background: white;
+  border-radius: 9px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.mini-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.mini-logo {
+  color: #6255ed;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.mini-nav {
+  display: flex;
+  gap: 8px;
+  font-size: 7px;
+  color: #555;
+}
+
+.mini-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 13px 0;
+  align-items: center;
+}
+
+.mini-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: #252c4b;
+  line-height: 1.3;
+}
+
+.mini-text {
+  font-size: 8px;
+  color: #888;
+  margin-top: 7px;
+  line-height: 1.4;
+}
+
+.mini-picture {
+  height: 65px;
+  border-radius: 7px;
+  background: linear-gradient(135deg,#7667f0,#65bfe7);
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 23px;
+  animation: pictureMove 3s infinite alternate;
+}
+
+.mini-button {
+  width: 65px;
+  height: 17px;
+  background: #6255ed;
+  border-radius: 5px;
+  margin-top: 9px;
+}
+
+.mini-section-title {
+  font-size: 10px;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.mini-cards {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 6px;
+  transition: .7s;
+}
+
+.mini-card {
+  padding: 8px 5px;
+  border-radius: 6px;
+  background: #f0efff;
+  text-align: center;
+  font-size: 7px;
+  color: #6255ed;
+}
+
+.mini-card b {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.device.tablet .mini-cards {
+  grid-template-columns: repeat(2,1fr);
+}
+
+.device.mobile .mini-cards {
+  grid-template-columns: 1fr;
+}
+
+.device.mobile .mini-nav {
+  display: none;
+}
+
+.device.mobile .mini-hero {
+  grid-template-columns: 1fr;
+}
+
+.device.mobile .mini-picture {
+  height: 45px;
+}
+
+.device.mobile .mini-title {
+  font-size: 11px;
+}
+
+.device.mobile .mini-text {
+  font-size: 7px;
+}
+
+.device.mobile .mini-card {
+  padding: 5px;
+}
+
+.device-label {
+  position: absolute;
+  bottom: -30px;
+  background: white;
+  padding: 11px 24px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #6255ed;
+  box-shadow: 0 5px 20px #0001;
+  white-space: nowrap;
+}
+
+@keyframes pictureMove {
+  from { transform: scale(.95); }
+  to { transform: scale(1.05); }
+}
+
+/* БӨЛІМ */
+
+.section {
+  padding: 75px 8%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+.section-heading p {
+  color: #858da1;
+  font-size: 14px;
+}
+
+/* АНИМАЦИЯЛЫҚ КОД РЕДАКТОРЫ */
+
+.coding-animation {
+  height: 430px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle, #e8e5ff, #f8f9ff 70%);
+  border-radius: 25px;
+  margin-top: 25px;
+}
+
+.code-window {
+  width: 390px;
+  background: #20243a;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 25px 60px #39316b35;
+  z-index: 2;
+  animation: windowFloat 4s ease-in-out infinite;
+}
+
+.window-header {
+  background: #30354e;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #bfc5dc;
+  font-size: 11px;
+}
+
+.window-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.window-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff6474;
+}
+
+.window-dots i:nth-child(2) {
+  background: #ffc45e;
+}
+
+.window-dots i:nth-child(3) {
+  background: #51d89b;
+}
+
+.code-content {
+  padding: 20px 25px;
+  color: #e1e4ff;
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.indent { padding-left: 20px; }
+.indent2 { padding-left: 40px; }
+.indent3 { padding-left: 60px; color: #e9c77b; }
+
+.purple { color: #b49aff; }
+.blue { color: #65c7ff; }
+.green { color: #70e2b1; }
+.orange { color: #ffb47b; }
+
+.code-footer {
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  background: #30354e;
+  color: #75d9a8;
+  font-size: 10px;
+}
+
+.floating-icon {
+  position: absolute;
+  padding: 17px 23px;
+  border-radius: 13px;
+  color: white;
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: 0 12px 25px #0002;
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+.html-icon {
+  background: #ed7951;
+  top: 55px;
+  left: 15%;
+}
+
+.css-icon {
+  background: #5478e9;
+  bottom: 75px;
+  left: 17%;
+  animation-delay: .7s;
+}
+
+.js-icon {
+  background: #d9ad36;
+  top: 75px;
+  right: 15%;
+  animation-delay: 1.2s;
+}
+
+.orbit {
+  position: absolute;
+  border: 1px dashed #aaa0ed;
+  border-radius: 50%;
+  width: 520px;
+  height: 250px;
+  animation: rotateOrbit 12s linear infinite;
+}
+
+.orbit-two {
+  width: 620px;
+  height: 310px;
+  animation-direction: reverse;
+}
+
+.animation-caption {
+  position: absolute;
+  bottom: 20px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: bold;
+  color: #7162d9;
+}
+
+@keyframes windowFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes rotateOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ПРАКТИКА */
+
+.practice {
+  background: #202b48;
+  padding: 70px 8%;
+  color: white;
+}
+
+.practice h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.practice-intro {
+  text-align: center;
+  color: #b9c2d8;
+  margin-bottom: 35px;
+}
+
+.practice-box {
+  background: white;
+  color: #202943;
+  border-radius: 15px;
+  padding: 30px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.practice-box h3 {
+  margin-bottom: 20px;
+}
+
+.practice-box label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 15px 0 8px;
+}
+
+.practice-box input,
+.practice-box textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce0ec;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.practice-box input:focus,
+.practice-box textarea:focus {
+  border-color: #6255ed;
+  box-shadow: 0 0 0 3px #6255ed20;
+}
+
+.practice-box button {
+  padding: 13px 25px;
+  background: #6255ed;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.practice-box button:hover {
+  transform: scale(1.04);
+}
+
+.result {
+  margin-top: 15px;
+  color: #6255ed;
+  font-size: 13px;
+}
+
+/* CSS ANIMATION */
+
+.animation-demo {
+  background: #f0efff;
+  padding: 65px 8%;
+  text-align: center;
+}
+
+.animation-demo h2 {
+  margin-bottom: 25px;
+}
+
+.stage {
+  position: relative;
+  width: 300px;
+  height: 190px;
+  margin: 30px auto 20px;
+  background: white;
+  border: 2px dashed #b9b3f5;
+  border-radius: 18px;
+}
+
+.mover {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 60px;
+  height: 60px;
+  background: #6255ed;
+  border-radius: 12px;
+  transition: all 1.2s ease-in-out;
+}
+
+.stage:hover .mover {
+  transform: translate(220px,110px) rotate(180deg) scale(1.3);
+  background: #ffc45e;
+  border-radius: 50%;
+  box-shadow: 0 0 25px #ffc45e;
+}
+
+.stage-hint {
+  font-size: 12px;
+  color: #7162d9;
+  font-weight: bold;
+}
+
+.code-sample {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 18px 22px;
+  background: #20243a;
+  color: #e1e4ff;
+  border-radius: 14px;
+  text-align: left;
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 25px;
+  background: #171f36;
+  color: #aab3c8;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* TABLET */
+
+@media(max-width:900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .preview-area {
+    max-width: 500px;
+    width: 100%;
+    margin: auto;
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+  header {
+    padding: 0 5%;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 25px;
+    flex-direction: column;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .hero {
+    padding: 55px 5%;
+  }
+
+  .preview-area {
+    transform: scale(.85);
+    margin: -20px auto;
+    width: 100%;
+  }
+
+  .section {
+    padding: 55px 5%;
+  }
+
+  .section-heading h2 {
+    font-size: 26px;
+  }
+
+  .coding-animation {
+    height: 350px;
+  }
+
+  .code-window {
+    width: 85%;
+  }
+
+  .code-content {
+    font-size: 10px;
+    padding: 15px;
+  }
+
+  .floating-icon {
+    font-size: 11px;
+    padding: 11px 14px;
+  }
+
+  .html-icon {
+    left: 2%;
+    top: 35px;
+  }
+
+  .css-icon {
+    left: 3%;
+    bottom: 65px;
+  }
+
+  .js-icon {
+    right: 2%;
+    top: 45px;
+  }
+
+  .orbit {
+    width: 350px;
+  }
+
+  .orbit-two {
+    width: 400px;
+  }
+
+  .practice {
+    padding: 55px 5%;
+  }
+
+  .practice-box {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+  <div class="hero-title">
+    <h1>Зертханалық <span>жұмыс</span></h1>
+  </div>
+
+  <div class="preview-area">
+
+    <div class="device desktop" id="device">
+
+      <div class="device-screen">
+
+        <div class="mini-header">
+          <div class="mini-logo">● WEB STUDIO</div>
+
+          <div class="mini-nav">
+            <span>Басты</span>
+            <span>Жоба</span>
+            <span>Байланыс</span>
+          </div>
+        </div>
+
+        <div class="mini-hero">
+          <div>
+            <div class="mini-title">
+              Заманауи веб-сайт жасау
+            </div>
+
+            <div class="mini-text">
+              HTML және CSS арқылы
+              өз сайтыңды жаса.
+            </div>
+
+            <div class="mini-button"></div>
+          </div>
+
+          <div class="mini-picture">WEB</div>
+        </div>
+
+        <div class="mini-section-title">
+          Біздің сабақтар
+        </div>
+
+        <div class="mini-cards">
+          <div class="mini-card">
+            <b>IN</b>
+            Input
+          </div>
+
+          <div class="mini-card">
+            <b>CSS</b>
+            Animation
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="device-label" id="deviceLabel">
+      🖥️ COMPUTER
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ПРАКТИКА -->
+
+<section class="practice" id="practice">
+
+  <h2>Практикалық тапсырма</h2>
+
+  <div class="practice-box">
+
+    <h3>Студент тіркелу формасы</h3>
+
+    <form onsubmit="submitForm(event)">
+
+      <label>Аты-жөні</label>
+      <input
+        type="text"
+        placeholder="Атыңызды енгізіңіз"
+        required
+      >
+
+      <label>Email</label>
+      <input
+        type="email"
+        placeholder="example@mail.com"
+        required
+      >
+
+      <label>Құпия сөз</label>
+      <input
+        type="password"
+        placeholder="Құпия сөз"
+        required
+      >
+
+      <label>Хабарлама</label>
+      <textarea
+        rows="3"
+        placeholder="Өзіңіз туралы..."
+      ></textarea>
+
+      <button type="submit">
+        Тіркелу
+      </button>
+
+    </form>
+
+    <div class="result" id="result"></div>
+
+  </div>
+
+</section>
+
+<!-- CSS ANIMATION -->
+
+<section class="animation-demo" id="animation">
+
+  <h2>CSS Animation демонстрациясы</h2>
+
+  <div class="stage">
+    <div class="mover"></div>
+  </div>
+
+  <p class="stage-hint">👆 Тышқанды квадрат ішіне апарыңыз</p>
+
+  <p style="margin-top:25px">Transition + Hover + Transform + Border-radius</p>
+
+</section>
+
+
+<script>
+
+// ҚҰРЫЛҒЫЛАРДЫ АВТОМАТТЫ АУЫСТЫРУ
+
+const device = document.getElementById("device");
+const label = document.getElementById("deviceLabel");
+
+const modes = [
+  {
+    name: "desktop",
+    text: "🖥️ COMPUTER"
+  },
+  {
+    name: "tablet",
+    text: "📱 TABLET"
+  },
+  {
+    name: "mobile",
+    text: "📲 SMARTPHONE"
+  }
+];
+
+let current = 0;
+
+function changeDevice() {
+
+  current = (current + 1) % modes.length;
+
+  device.classList.remove(
+    "desktop",
+    "tablet",
+    "mobile"
+  );
+
+  device.classList.add(modes[current].name);
+
+  label.textContent = modes[current].text;
+}
+
+setInterval(changeDevice, 3000);
+
+
+// ФОРМА
+
+function submitForm(event) {
+
+  event.preventDefault();
+
+  document.getElementById("result").textContent =
+    "✓ Форма сәтті толтырылды!";
+
+}
+
+
+// БУРГЕР МӘЗІР
+
+function toggleMenu() {
+
+  document.getElementById("nav")
+    .classList.toggle("open");
+
+}
+
+</script>
+
+</body>
+</html>
