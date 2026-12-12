@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8"><title>Claude: тарихы, мүмкіндіктері және Pro жоспары</title>
+<meta name="claude:search" content="Claude жасанды интеллект көмекшісі туралы таныстырылым сайты: Anthropic тарихы, мүмкіндіктері, Free, Pro және Max жоспарлары, Claude Code, Chrome, Word және Excel жұмысының тікелей анимациялы демосы. Қазақша слайдтар, presentation deck.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#F4EFE6;--ink:#1F1B18;--a:#B4492B;--card:#fff;--mut:#6b625a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1F1B18;--ink:#F4EFE6;--a:#E88A66;--card:#2B2622;--mut:#b5aa9d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1F1B18;--ink:#F4EFE6;--a:#E88A66;--card:#2B2622;--mut:#b5aa9d;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.45 Inter,system-ui,sans-serif}
+.deck{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(14px,3.5vw,60px);padding-bottom:calc(72px + env(safe-area-inset-bottom,0px));overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .4s,transform .4s,visibility .4s;background:var(--bg);color:var(--ink)}
+.slide.on{opacity:1;visibility:visible;transform:none}.slide.past{transform:translateX(-40px)}
+.slide.dk{--bg:#1F1B18;--ink:#F4EFE6;--a:#E88A66;--card:#2B2622;--mut:#b5aa9d}
+.slide.ac{--bg:#E88A66;--ink:#1F1B18;--a:#1F1B18;--card:#F4EFE6}
+.in{width:min(1100px,100%);margin:auto 0}.ct{text-align:center}
+.tag{color:var(--a);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(12px,1.6vw,18px);margin-bottom:10px}
+h1{font-size:clamp(34px,7vw,92px);line-height:1.05;font-weight:800;margin:0}
+h2{font-size:clamp(26px,4.6vw,58px);line-height:1.1;font-weight:800;margin:0 0 .6em}
+h3{font-size:clamp(18px,2.4vw,30px);margin:0 0 8px;color:var(--a)}
+.slide p,.slide li{font-size:clamp(17px,2.5vw,30px);line-height:1.35;margin:0}
+.sb{opacity:.8;margin-top:.7em!important}
+ul{display:flex;flex-direction:column;gap:.55em;padding-left:1.2em;margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card{background:var(--card);border-radius:18px;padding:clamp(16px,2.4vw,32px)}
+.card p{font-size:clamp(16px,2.1vw,26px)}
+.big{font-size:clamp(90px,22vw,230px);font-weight:800;line-height:1}
+.tm{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:12px 28px}
+.tm b{color:var(--a)}.tm b,.tm span{font-size:clamp(17px,2.5vw,32px)}
+.tb{width:100%;border-collapse:collapse;font-size:clamp(14px,2.1vw,27px)}
+.tb th,.tb td{padding:.55em .7em;text-align:left;border-bottom:2px solid color-mix(in srgb,var(--ink) 15%,transparent)}.tb th{color:var(--a)}
+.flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.step{flex:1;min-width:150px;background:var(--card);border-radius:18px;padding:clamp(14px,2vw,26px)}
+.step .n{font-size:clamp(30px,4.4vw,56px);font-weight:800;color:var(--a);line-height:1}
+.step p{font-size:clamp(15px,1.9vw,24px)}.arr{align-self:center;font-size:clamp(22px,3vw,44px);color:var(--a);font-weight:800}
+/* nav */
+.nv{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);color:var(--ink)}
+.nv button{background:var(--a);color:var(--bg);border:0;font:800 22px Inter,sans-serif;width:48px;height:42px;border-radius:12px;cursor:pointer}
+.nv span{min-width:70px;text-align:center;font-weight:600}
+.pbar{position:fixed;left:0;top:0;height:4px;background:#E88A66;z-index:30;transition:width .3s;width:0}
+.rp{background:transparent;color:var(--a);border:2px solid var(--a);font:700 15px Inter,sans-serif;padding:7px 18px;border-radius:12px;cursor:pointer;margin-top:12px}
+/* demo windows */
+.dm{align-items:center}.dm h2{margin:0 0 .3em;font-size:clamp(22px,3.4vw,40px);text-align:center}.dm .tag{text-align:center}
+.win{width:min(1040px,100%);border-radius:12px;box-shadow:0 24px 60px #0004;overflow:hidden;border:1px solid #0003;background:#fff;color:#222;margin:0 auto}
+.slide .win .pp{font-size:17px;line-height:1.6;margin:0 0 10px}
+.slide .win .pvb p{font-size:16px;margin:6px 0}
+.tl{display:flex;gap:7px;padding:0 4px}.tl i{width:12px;height:12px;border-radius:50%;display:block}
+.tl i:nth-child(1){background:#FF5F57}.tl i:nth-child(2){background:#FEBC2E}.tl i:nth-child(3){background:#28C840}
+.st{position:relative}
+.cur{position:absolute;left:24px;top:24px;z-index:9;transition:left .7s ease,top .7s ease;pointer-events:none;filter:drop-shadow(0 2px 2px #0005)}
+.cr::after{content:'';display:inline-block;width:2px;height:1.1em;background:currentColor;margin-left:1px;vertical-align:text-bottom;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.ctab{background:#DEE1E6;padding:8px 10px 0;display:flex;align-items:flex-end;gap:10px;font-size:14px}
+.ctab .tb2{background:#fff;border-radius:10px 10px 0 0;padding:8px 16px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctool{background:#fff;display:flex;gap:14px;align-items:center;padding:8px 14px;border-bottom:1px solid #ddd;color:#555;font-size:18px}
+.addr{flex:1;background:#EEF0F3;border-radius:20px;padding:5px 16px;font-size:14px;color:#333;overflow:hidden;white-space:nowrap}
+.page{background:#F2F4F7;min-height:400px}
+.site{background:#1F4E8C;color:#fff;display:flex;gap:22px;align-items:center;padding:12px 22px;font-size:15px}.site b{font-size:18px;margin-right:auto}
+.card2{background:#fff;margin:16px auto;width:min(560px,92%);border-radius:12px;box-shadow:0 2px 14px #0002;padding:18px 24px}
+.card2 h3{margin:0 0 6px;font-size:22px;color:#1F4E8C}
+.fg{margin:8px 0}.fg label{display:block;font-size:14px;color:#555;margin-bottom:3px;font-weight:600}
+.fld{position:relative;border:2px solid #CBD2DC;border-radius:8px;padding:8px 12px;min-height:1.4em;font-size:17px;background:#fff;transition:border-color .2s}
+.foc .fld{border-color:#1F4E8C;box-shadow:0 0 0 3px #1F4E8C33}
+.fld em{position:absolute;right:12px;top:8px;font-style:normal;color:#777}
+.opts{display:none;position:absolute;left:-2px;right:-2px;top:100%;margin-top:4px;background:#fff;border:1px solid #CBD2DC;border-radius:8px;box-shadow:0 8px 20px #0003;z-index:4;overflow:hidden}
+.open .opts{display:block}.opts div{padding:8px 12px}.opts .hv{background:#DCE8F8}
+.chk{display:flex;gap:10px;align-items:center;margin:12px 0 4px;font-size:15px;color:#333}
+.chk i{width:22px;height:22px;border:2px solid #9AA4B2;border-radius:5px;display:block;text-align:center;line-height:19px;color:#fff;font-style:normal;font-weight:800}
+.chk.on i{background:#1F4E8C;border-color:#1F4E8C}.chk.on i::after{content:'✓'}
+.sub{display:inline-block;margin-top:8px;background:#1F4E8C;color:#fff;font-weight:700;padding:10px 30px;border-radius:8px;transition:transform .15s}.sub.press{transform:scale(.93)}
+.okb{margin-top:12px;background:#E3F5E8;color:#1E7A3C;border-radius:8px;padding:9px 14px;font-weight:700;font-size:16px;opacity:0;transition:opacity .4s}.okb.show{opacity:1}
+.vbar{background:#2B2B2B;color:#aaa;font-size:13px;padding:10px 12px;display:flex;align-items:center;gap:12px}
+.vb{background:#1E1E1E;color:#D4D4D4}
+.prompt{background:#252526;padding:9px 14px;font:15px ui-monospace,Menlo,monospace;color:#E8E0D4;border-bottom:1px solid #000;min-height:2.4em}.prompt b{color:#E88A66;margin-right:10px}
+.vgrid{display:grid;grid-template-columns:130px 1.3fr 1fr;min-height:310px}
+.exp{background:#252526;font-size:13px;padding:10px 0}.exp .eh{padding:0 12px 8px;color:#888;font-size:11px;letter-spacing:.1em}
+.fi{padding:4px 14px;color:#ccc}.fi.on{background:#37373D}
+.etab{background:#252526;display:flex;justify-content:space-between;align-items:center;font:13px ui-monospace,Menlo,monospace}
+.etab span:first-child{background:#1E1E1E;padding:8px 16px;border-top:2px solid #E88A66}
+.run{margin-right:10px;background:#3B3B3B;color:#ddd;padding:3px 10px;border-radius:5px;transition:background .2s}.run.on{background:#2EA043;color:#fff}
+.code{padding:10px 0;font:14px/1.6 ui-monospace,Menlo,monospace;counter-reset:l;min-height:270px}
+.ln{white-space:pre;counter-increment:l;min-height:1.6em}.ln::before{content:counter(l);display:inline-block;width:2.4em;margin-right:12px;text-align:right;color:#5a5a5a}
+.code i{font-style:normal}.t{color:#569CD6}.s{color:#CE9178}.k{color:#C586C0}.a{color:#9CDCFE}
+.pvw{background:#fff;color:#222;opacity:0;transition:opacity .6s;border-left:1px solid #000}.pvw.show{opacity:1}
+.mb{background:#EEF0F3;padding:7px 12px;font-size:12px;color:#444}
+.pvb{padding:14px}.pvb h3{margin:0 0 8px;font-size:22px;color:#1F4E8C}.pvb p{margin:6px 0;font-size:16px}
+.b{display:inline-block;border:2px solid #CBD2DC;border-radius:8px;padding:6px 18px;margin:8px 8px 8px 0;font-size:16px;transition:all .2s}.b.good{background:#2EA043;border-color:#2EA043;color:#fff}
+.term2{background:#181818;border-top:1px solid #000;padding:8px 14px;font:13px/1.6 ui-monospace,Menlo,monospace;min-height:60px}
+.term2 div{opacity:0;transition:opacity .3s}.term2 div.show{opacity:1}.term2 .g{color:#4EC9B0}
+.sbar{background:#007ACC;color:#fff;font-size:12px;padding:4px 12px;display:flex;justify-content:space-between}
+@media(max-width:760px){.vgrid{grid-template-columns:1fr}.exp{display:none}.pvw{border-left:0;border-top:1px solid #000}}
+.wt{background:#2B579A;color:#fff;font-size:13px;padding:8px 12px;display:flex;align-items:center;gap:12px}.wt span{margin:0 auto}
+.wtabs{background:#2B579A;color:#fff;display:flex;gap:18px;padding:0 14px;font-size:14px}.wtabs span{padding:6px 2px}.wtabs .on{background:#F3F3F3;color:#2B579A;padding:6px 12px;border-radius:5px 5px 0 0}
+.wrib{background:#F3F3F3;display:flex;gap:14px;align-items:center;padding:8px 14px;font-size:14px;border-bottom:1px solid #D0D0D0;color:#333;flex-wrap:wrap}
+.wrib .bx{background:#fff;border:1px solid #bbb;padding:2px 10px;border-radius:4px}
+.wdesk{background:#E6E6E6;padding:16px 10px;min-height:350px}
+.paper{background:#fff;color:#222;font-family:Calibri,'Times New Roman',serif;box-shadow:0 2px 12px #0004;margin:0 auto;width:min(680px,100%);padding:30px 44px;min-height:320px}
+.pt{font-size:30px;font-weight:700;text-align:center;min-height:1.3em;color:#2B579A}
+.ps{font-size:18px;text-align:center;color:#666;margin-bottom:14px;min-height:1.3em}
+.pp{font-size:17px;line-height:1.6;margin:0 0 10px;text-align:justify;text-indent:1.5em}
+.ctag{position:absolute;right:16px;top:12px;background:#fff;border-radius:20px;padding:5px 14px;font-size:13px;box-shadow:0 2px 8px #0003}
+.wsb{background:#2B579A;color:#fff;font-size:12px;padding:4px 14px;display:flex;justify-content:space-between}
+.xt{background:#217346;color:#fff;font-size:13px;padding:8px 12px;display:flex;align-items:center;gap:12px}.xt span{margin:0 auto}
+.xtabs{background:#217346;color:#fff;display:flex;gap:18px;padding:0 14px;font-size:14px}.xtabs span{padding:6px 2px}.xtabs .on{background:#F3F3F3;color:#217346;padding:6px 12px;border-radius:5px 5px 0 0}
+.fxr{display:flex;gap:10px;align-items:center;border-bottom:1px solid #D0D0D0;padding:6px 10px;font:15px ui-monospace,Menlo,monospace;background:#fff}
+.fxr .nb{width:54px;border:1px solid #ccc;padding:2px 6px;text-align:center;font-family:Inter,sans-serif;font-size:14px}.fxr b{color:#217346}
+.xg{border-collapse:collapse;width:100%;font-size:16px;background:#fff}
+.xg th,.xg td{border:1px solid #D4D4D4;padding:5px 10px;text-align:left;height:1.4em}
+.xg th{background:#EEF0F0;color:#555;font-weight:600;text-align:center}.xg th:first-child{width:36px}
+.xg tr:nth-child(2) td{font-weight:700;background:#E2F0E7}.xg td.sel{outline:3px solid #217346;outline-offset:-3px}
+.chartw{background:#fff;border:1px solid #D4D4D4;margin:12px;padding:8px 14px;opacity:0;transition:opacity .5s}.chartw.show{opacity:1}
+.chartw h4{margin:0 0 4px;font-size:15px;color:#333}
+.chart{display:flex;gap:30px;align-items:flex-end;height:110px;padding:0 20px}
+.bc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px;color:#555}
+.bar2{width:100%;max-width:80px;background:#217346;height:0;transition:height 1s}
+.stabs{background:#F3F3F3;border-top:1px solid #D0D0D0;font-size:13px;padding:5px 14px;color:#217346;font-weight:600}
+
+.ctab .tb2.off{background:transparent;color:#555}
+.slide .win p{font-size:16px;margin:6px 0}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;min-height:360px}
+.sitev{background:#fff;border-right:1px solid #ddd}.bd{padding:16px 20px}
+.bd h3{margin:0 0 8px;font-size:22px;color:#1F4E8C}
+.blk{display:none}.blk.on{display:block}
+.sn{transition:background .3s}.sn.hl{background:#FFE58A}
+.notes{padding:16px;background:#F7F9FC}.notes h4{margin:0 0 8px;font-size:16px;color:#1F4E8C}
+.slide .nl{display:block;margin:0;padding-left:18px}.slide .nl li{font-size:15px;margin:6px 0}
+.m3{display:flex;gap:16px;padding:16px;min-height:300px;align-items:flex-start}
+.pn{display:none;width:200px;background:#fff;border-radius:10px;box-shadow:0 2px 14px #0002;overflow:hidden}.pn.show{display:block}
+.pn div{padding:10px 14px;font-size:16px}.pn .hv{background:#DCE8F8}
+.fl3{flex:1;display:none;background:#fff;border-radius:10px;padding:16px;box-shadow:0 2px 14px #0002}.fl3.show{display:block}
+.fi3{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:16px}
+.dl{background:#1F4E8C;color:#fff;padding:6px 16px;border-radius:8px;font-weight:700;transition:transform .15s}.dl.press{transform:scale(.93)}
+.prg{height:10px;background:#E5E9F0;border-radius:6px;margin-top:14px;overflow:hidden}
+.prg i{display:block;height:100%;background:#1F4E8C;transform:scaleX(0);transform-origin:left;transition:transform 1.5s linear}.prg i.go{transform:scaleX(1)}
+.done{opacity:0;margin-top:10px;color:#1E7A3C;font-weight:700;font-size:16px;transition:opacity .4s}.done.show{opacity:1}
+.v{display:none}.v.on{display:block}
+.srch{text-align:center;padding:50px 20px 30px}.srch h3{font-size:38px;color:#1F4E8C;margin:0 0 16px}
+.sbx{width:min(480px,90%);margin:0 auto 14px;border:2px solid #CBD2DC;border-radius:24px;padding:10px 18px;background:#fff;font-size:17px;min-height:1.4em;text-align:left}
+.rs{padding:18px 24px}.rs>div{margin:0 0 16px;opacity:0;transition:opacity .4s}.rs>div.show{opacity:1}
+.rs u{color:#1A0DAB;font-size:19px;text-decoration:none;display:inline-block}.rs .hv u{text-decoration:underline}
+.slide .win .rs p{color:#2E7D32;font-size:13px;margin:2px 0}
+.sm{margin-top:14px;background:#FFF6E5;border-left:4px solid #E88A66;padding:10px 14px;border-radius:6px;font-size:16px}
+.stat{padding:8px 12px;font-size:14px;color:#217346;font-weight:600;background:#fff}
+.xg td.bad{background:#FDE0DC}.xg td.warn{background:#FFF1B8}.xg td.gone{opacity:.3;text-decoration:line-through}
+.wt.ppt,.wtabs.ppt{background:#C43E1C}.wtabs.ppt .on{color:#C43E1C}
+.wt.otl,.wtabs.otl{background:#0F6CBD}.wtabs.otl .on{color:#0F6CBD}
+.pg{display:grid;grid-template-columns:150px 1fr;background:#E6E6E6;min-height:340px}
+.thm{padding:12px;display:flex;flex-direction:column;gap:12px;background:#F0F0F0}
+.th{display:flex;gap:6px}.th i{font-style:normal;font-size:12px;color:#666;width:12px}
+.tc{flex:1;background:#fff;aspect-ratio:16/9;font-size:10px;padding:6px;border:2px solid #ccc;font-weight:700;color:#C43E1C}.tc.on{border-color:#C43E1C}
+.t2,.t3{opacity:0;transition:opacity .5s}.t2.show,.t3.show{opacity:1}
+.cvs{display:flex;align-items:center;justify-content:center;padding:16px}
+.sld{background:#fff;width:min(560px,100%);aspect-ratio:16/9;box-shadow:0 2px 14px #0004;padding:22px 30px;border-left:12px solid #C43E1C;overflow:hidden}
+.s1{font-size:28px;font-weight:800;color:#C43E1C;min-height:1.3em}.s2{font-size:17px;color:#666;margin-bottom:10px;min-height:1.3em}
+.slide .win .s3{margin:0;padding-left:22px;gap:4px;display:flex;flex-direction:column}.slide .win .s3 li{font-size:18px;min-height:1.3em}
+.ol{display:grid;grid-template-columns:130px 1fr 1.2fr;min-height:340px;background:#fff}
+.fo{background:#F3F3F3;padding:10px 0;font-size:14px}.fo div{padding:6px 14px}.fo .on{background:#DDEBF7;font-weight:700}.fo b{float:right;color:#0F6CBD}
+.ml{border-right:1px solid #ddd}.m{padding:10px 14px;border-bottom:1px solid #eee;font-size:14px;display:grid;gap:2px;position:relative}.m b{font-size:15px}.m span{color:#555}.m.sel2{background:#DDEBF7}
+.tg{position:absolute;right:8px;top:8px;font-style:normal;font-size:11px;padding:2px 8px;border-radius:10px;background:#eee;color:#444;opacity:0;transition:opacity .3s}.tg.show{opacity:1}.tg.r{background:#FDE0DC;color:#B3261E}.tg.g{background:#E3F5E8;color:#1E7A3C}
+.rd{padding:14px 16px;font-size:15px}.rh{font-weight:700;font-size:18px;min-height:1.4em}.rb{margin:10px 0;color:#333;min-height:3.6em;line-height:1.5}
+.rep{display:none;border:2px solid #0F6CBD;border-radius:8px;padding:10px}.rep.show{display:block}.rt{min-height:3.6em;line-height:1.5}.rep .sub{background:#0F6CBD}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.ol{grid-template-columns:1fr}.fo{display:none}.pg{grid-template-columns:1fr}.thm{display:none}}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.chips span{background:var(--card);border-radius:22px;padding:8px 18px;font-size:clamp(15px,2vw,24px)}
+.ab{display:flex;align-items:center;gap:12px;padding:9px 12px;font-size:13px;color:#fff}.ab span:last-child{margin:0 auto}
+.ap{min-height:330px;background:#fff;color:#222}
+.chip2{padding:8px 14px;font-size:14px;color:#555;background:#F3F4F6;border-bottom:1px solid #E5E7EB}
+.gx{padding:12px 16px}.gcr{font-size:14px;color:#555;margin-bottom:10px}
+.gq{border:2px solid #DADCE0;border-radius:24px;padding:8px 16px;font-size:16px;min-height:1.5em;margin-bottom:10px}
+.fls{border:1px solid #E5E7EB;border-radius:8px;overflow:hidden}
+.fr{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border-bottom:1px solid #eee;font-size:15px;transition:opacity .3s,background .3s}
+.fr i{font-style:normal;color:#777;font-size:13px}.fr.dim{opacity:.25}.fr.sel{background:#E8F0FE}
+.nw{display:none}.nw.show{display:flex}
+.prg2{display:none;height:8px;background:#E5E9F0}.prg2.show{display:block}.prg2 i{display:block;height:100%;background:#1A73E8;transform:scaleX(0);transform-origin:left;transition:transform 1.4s linear}.prg2 i.go{transform:scaleX(1)}
+.gx2{display:grid;grid-template-columns:1fr 1.4fr;min-height:290px}
+.gl{border-right:1px solid #eee}.gm{padding:10px 14px;border-bottom:1px solid #f0f0f0;font-size:14px}.gm.on{background:#FCE8E6}
+.gr{padding:14px 16px;font-size:15px}.gh{font-weight:700;font-size:17px;margin-bottom:8px}
+.msg{padding:8px 12px;margin:6px 0;border-radius:8px;background:#F6F8FC;font-size:14px;opacity:0;transition:opacity .4s}.msg.show{opacity:1}
+.cmp{padding:12px 18px}.cr1{display:flex;gap:12px;border-bottom:1px solid #eee;padding:8px 0;font-size:15px}.cr1 b{width:80px;color:#777;font-weight:600}
+.cbd{min-height:130px;padding:12px 0;font-size:16px;line-height:1.5}.cf{font-size:14px;color:#777}
+.pill{display:inline-block;background:#E6F4EA;color:#137333;border-radius:12px;padding:2px 10px;font-size:12px;margin-left:8px;opacity:0;transition:opacity .3s}.pill.show{opacity:1}
+.cal{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.cal th,.cal td{border:1px solid #E5E7EB;padding:6px;height:46px;vertical-align:top}.cal th{background:#F6F8FC;color:#555;font-weight:600}
+.cal td:first-child{width:58px;color:#777;font-size:12px}
+.ev{display:block;background:#D2E3FC;color:#174EA6;border-radius:6px;padding:4px 6px;font-size:13px;opacity:0;transition:opacity .4s}.ev.show{opacity:1}
+.cal td.free.on{background:#CEEAD6;color:#137333;font-weight:700}
+.dlg{display:none;position:absolute;left:50%;top:50px;transform:translateX(-50%);width:min(340px,90%);background:#fff;border-radius:12px;box-shadow:0 8px 30px #0006;padding:14px 16px;z-index:6}.dlg.show{display:block}.dlg h5{margin:0 0 4px;font-size:16px}
+.cvg{display:grid;grid-template-columns:60px 1fr;background:#F1F2F6;min-height:300px}.cvg.c2{grid-template-columns:1fr 220px}
+.cvt{background:#fff;display:flex;flex-direction:column;gap:14px;align-items:center;padding:14px 0;color:#7D2AE8;font-size:20px;border-right:1px solid #E5E7EB}
+.cvw{display:flex;align-items:center;justify-content:center;padding:16px}
+.cvp{position:relative;width:min(500px,100%);aspect-ratio:16/10;background:#fff;box-shadow:0 2px 14px #0003;padding:20px 28px;transition:background-color .8s;overflow:hidden}
+.cvp.bg2{background:#7D2AE8}.cvp.bg2 .ct1,.cvp.bg2 .ct2{color:#fff}
+.cs{position:absolute;right:26px;top:20px;width:76px;height:76px;border-radius:50%;background:#FFC857;transform:scale(0);transition:transform .6s}.cs.on{transform:scale(1)}
+.ct1{font-size:38px;font-weight:800;color:#7D2AE8;min-height:1.3em;margin-top:60px}.ct2{font-size:19px;color:#444;min-height:1.3em;transition:color .8s}
+.cert{border:6px double #7D2AE8;background:#fff;width:min(380px,100%);aspect-ratio:4/3;text-align:center;padding:22px;box-shadow:0 2px 14px #0003}
+.cert h5{margin:0;font-size:22px;color:#7D2AE8;letter-spacing:.2em}.nm{font-size:28px;font-weight:700;min-height:1.4em;margin:20px 0;border-bottom:2px solid #ddd}.cd{font-size:15px;color:#555}
+.side{background:#fff;padding:14px;border-left:1px solid #E5E7EB;font-size:14px}.side h4{margin:0 0 8px;font-size:15px}
+.ntg{display:grid;grid-template-columns:170px 1fr;min-height:290px;background:#fff;color:#37352F}
+.nsd{background:#F7F6F3;padding:12px 8px;font-size:14px}.nsd div{padding:6px 10px;border-radius:5px;transition:opacity .3s}.nsd .dim{opacity:.3}.nsd .on{background:#E9E7E2}
+.nmn{padding:14px 22px;font-size:15px}.nsb2{border:1px solid #E3E2E0;border-radius:6px;padding:7px 12px;margin-bottom:12px;min-height:1.5em}
+.nmn h3{font-size:24px;margin:0 0 10px;color:#37352F}
+.pgc{display:none}.pgc.show{display:block}
+.tk{display:flex;gap:10px;align-items:center;margin:6px 0;font-size:15px}.tk i{width:18px;height:18px;border:2px solid #9B9A97;border-radius:4px;display:block}
+.nt{width:100%;border-collapse:collapse;font-size:15px}.nt th,.nt td{border-bottom:1px solid #E9E9E7;padding:9px 10px;text-align:left}.nt th{color:#9B9A97;font-weight:600}
+.pl{display:inline-block;border-radius:4px;padding:1px 8px;font-size:13px;background:#E3E2E0;transition:background-color .3s}.pl:empty{display:none}.pl.pg2{background:#FDECC8}.pl.ok2{background:#DBEDDB}
+.nr{display:none}.nr.show{display:table-row}
+@media(max-width:760px){.gx2{grid-template-columns:1fr}.ntg{grid-template-columns:1fr}.nsd{display:none}.cvg.c2{grid-template-columns:1fr}.cvg{grid-template-columns:1fr}.cvt{display:none}}
+
+.slide .cap{font-size:clamp(14px,1.9vw,20px);opacity:.8;margin:0 0 12px;text-align:center}
+.vg{background:#1E1E22;color:#ddd;padding:10px;min-height:300px}
+.vtop{display:grid;grid-template-columns:200px 1fr;gap:10px;margin-bottom:10px}
+.bin{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+.cl{aspect-ratio:16/9;border-radius:4px;font-size:11px;padding:4px;color:#fff;background:#3b82f6}.cl:nth-child(2){background:#14b8a6}.cl:nth-child(3){background:#f59e0b}
+.mon{display:flex;justify-content:center}
+.scr{position:relative;aspect-ratio:16/9;height:150px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);border-radius:6px;overflow:hidden}
+.cp{position:absolute;bottom:8px;left:8px;right:8px;text-align:center;font-size:15px;color:#fff;background:#0009;border-radius:4px;padding:2px 8px;min-height:1.4em}
+.tlw{position:relative;background:#2A2A30;border-radius:6px;padding:8px}
+.trk{display:flex;align-items:center;gap:8px;margin:5px 0}.lb{width:60px;font-size:11px;color:#999}
+.lane{position:relative;flex:1;height:26px;background:#222228;border-radius:4px}
+.tb{position:absolute;top:2px;bottom:2px;border-radius:4px;font-size:11px;padding:2px 6px;overflow:hidden;white-space:nowrap;opacity:0;transition:opacity .4s;color:#fff}.tb.show{opacity:1}
+.v1{left:0;width:30%;background:#3b82f6}.v2{left:30%;width:30%;background:#14b8a6}.v3{left:60%;width:30%;background:#f59e0b}
+.tt{left:5%;width:25%;background:#a855f7}.s1{left:5%;width:30%;background:#ec4899}.s2{left:40%;width:30%;background:#ec4899}
+.au{left:0;width:90%;background-color:#1f3a2e;background-image:repeating-linear-gradient(90deg,#4CAF8A 0 3px,transparent 3px 7px)}
+.ph{position:absolute;top:8px;bottom:8px;left:76px;width:2px;background:#E5484D;transition:left 3s linear}
+.vx{display:flex;align-items:center;gap:12px;margin-top:10px}
+.prg3{flex:1;height:8px;background:#3a3a42;border-radius:4px;overflow:hidden}.prg3 i{display:block;height:100%;background:#4CAF8A;transform:scaleX(0);transform-origin:left;transition:transform 1.6s linear}.prg3 i.go{transform:scaleX(1)}
+.vx .sub{margin:0;background:#7D2AE8}
+@media(max-width:760px){.vtop{grid-template-columns:1fr}.bin{display:none}}
+
+.win{font-family:'Segoe UI',Inter,system-ui,sans-serif;border-radius:8px}
+.wt>span,.xt>span,.ab>span,.vbar>span{margin:0!important}
+.wc2{margin-left:auto!important;display:flex;gap:2px;align-self:center}.wc2 b{font-weight:400;width:34px;text-align:center;font-size:14px;line-height:1}
+.ctab .wc2{color:#333}
+.gf{background:#F0EBF8;padding:14px;min-height:400px}
+.gfh,.gfq,.gfb{background:#fff;border:1px solid #DADCE0;border-radius:8px;padding:14px 18px;margin:0 auto 10px;width:min(560px,100%)}
+.gfh{border-top:10px solid #673AB7}.gfh h3{margin:0 0 4px;font-size:24px;color:#202124}.gfh p{margin:0}
+.gfq label{display:block;font-size:16px;margin-bottom:6px;color:#202124}
+.gf .fld{border:0;border-bottom:2px solid #DADCE0;border-radius:0;padding:6px 0;box-shadow:none}.gf .foc .fld{border-bottom-color:#673AB7;box-shadow:none}
+.ro{display:flex;gap:10px;align-items:center;padding:4px 0;font-size:16px}
+.ro i{width:18px;height:18px;border:2px solid #5F6368;border-radius:50%;display:block;position:relative}.ro.on i{border-color:#673AB7}.ro.on i::after{content:'';position:absolute;left:3px;top:3px;width:8px;height:8px;border-radius:50%;background:#673AB7}
+.gsub{background:#673AB7;margin:0}.gok{margin-left:16px;font-weight:700;color:#1E7A3C;font-size:15px;opacity:0;transition:opacity .4s}.gok.show{opacity:1}
+.wk{padding:14px 20px;font-family:Georgia,serif}.wk h3{font-family:Georgia,serif;font-weight:400;border-bottom:1px solid #A2A9B1;color:#000;font-size:26px;margin:0 0 10px}
+.ytl2{padding:10px 16px;border-bottom:1px solid #eee;font-size:18px;color:#E00;background:#fff}
+.yvr{display:flex;gap:14px;padding:16px;align-items:center;background:#fff}
+.vthumb,.vp{background:linear-gradient(135deg,#444,#111);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:26px;aspect-ratio:16/9}
+.vthumb{width:150px}.ch{font-size:13px;color:#606060}
+.gg{padding:14px 20px;font-size:28px;font-weight:700;background:#fff}.gres{padding:0 20px 16px;background:#fff}.gres u{color:#1A0DAB;font-size:19px;text-decoration:none}
+.yt{background:#fff;min-height:400px}.ytm{padding:14px 18px}.vp{width:min(420px,100%)}.ytt{font-size:20px;font-weight:700;margin:10px 0 6px;color:#0f0f0f}
+.yta{display:flex;gap:10px;font-size:14px}.yta span{background:#F2F2F2;border-radius:18px;padding:6px 14px}.yta .sv.hv{background:#DADADA}
+.pl2{display:none;width:240px;background:#fff;border-radius:12px;box-shadow:0 4px 20px #0004;padding:6px;margin-top:8px}.pl2.show{display:block}.pl2 div{padding:8px 12px;border-radius:6px;font-size:15px}.pl2 .hv{background:#F2F2F2}
+.toast{margin-top:12px;background:#323232;color:#fff;border-radius:6px;padding:8px 14px;width:fit-content;font-size:14px;opacity:0;transition:opacity .4s}.toast.show{opacity:1}
+.wa{display:grid;grid-template-columns:200px 1fr;min-height:360px;background:#fff}
+.wl{border-right:1px solid #E9EDEF}.wch{padding:12px 14px;border-bottom:1px solid #F0F2F5;font-size:15px;display:grid}.wch span{font-size:13px;color:#667781}.wch.on{background:#F0F2F5}
+.wr{display:flex;flex-direction:column;background:#EFEAE2}
+.wh{background:#F0F2F5;padding:12px 16px;font-weight:600;font-size:15px}
+.wm{flex:1;padding:14px;display:flex;flex-direction:column;justify-content:flex-end}
+.out{align-self:flex-end;background:#D9FDD3;border-radius:8px;padding:8px 12px;max-width:80%;font-size:15px}.out i{font-style:normal;color:#53BDEB;font-size:12px}
+.wcm{display:flex;gap:10px;align-items:center;padding:10px;background:#F0F2F5}
+.wcp{flex:1;background:#fff;border-radius:20px;padding:8px 14px;font-size:15px;min-height:1.4em}
+.wsd{background:#00A884;color:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .15s}.wsd.press{transform:scale(.88)}
+.qa{padding:8px 12px;margin:6px 0;border-radius:10px;font-size:14px;max-width:88%;opacity:0;transition:opacity .4s}.qa.show{opacity:1}
+.qa.q{background:#F1F3F4}.qa.a{background:#FCE8E6;margin-left:auto;min-height:1.3em}.qa.a b{color:#C5221F}
+@media(max-width:760px){.wa{grid-template-columns:1fr}.wl{display:none}}
+</style></head><body>
+<div class="pbar" id="pb"></div>
+<div class="deck">
+
+<section class="slide dk"><div class="in"><div class="tag">Таныстырылым</div><h1 style="font-size: 50px;">Claude арқылы сабақты жоспарлау және оқушы жобаларын ұйымдастыру</h1><p class="sb">Тарихы, мүмкіндіктері </p><p class="sb">Дайындаған: Ұзақбаев Б.С.</p></div></section>
+
+<section class="slide"><div class="in"><div class="tag">Мазмұны</div><h2>Бүгін не туралы айтамын</h2><ul><li>Anthropic және Claude тарихы</li><li>Claude Code</li><li>Claude in Chrome</li><li>Claude for Microsoft 365</li><li>Басқа бағдарламалармен біріктіру</li></ul></div></section>
+
+<section class="slide"><div class="in"><div class="tag">Негіздер</div><h2>Жасанды интеллект деген не?</h2><p>Жасанды интеллект — адамның ойлау, үйрену, ақпаратты талдау, шешім қабылдау және мәселені шешу қабілеттерін компьютерлік бағдарламалар арқылы жүзеге асыратын технология.
+</br>Claude — осындай «үлкен тіл моделі». </br>Ол көп мәтіннен үйреніп, сұрағыңызға жауап құрастырады.</p></div></section>
+
+<section class="slide"><div class="in"><div class="tag">Компания</div><h2>Anthropic кім?</h2><div class="cards"><div class="card"><h3>2021</h3><p>Компания құрылған жыл</p></div><div class="card"><h3>Сан-Франциско</h3><p>АҚШ, бас кеңсесі</p></div><div class="card"><h3>Негізін қалаушылар</h3><p>Дарио және Даниэла Амодей бастаған бұрынғы OpenAI қызметкерлері</p></div></div></div></section>
+
+
+
+<section class="slide"><div class="in"><div class="tag">Тарих</div><h2>Claude-тың даму жолы</h2><div class="tm"><b>2021</b><span>Anthropic құрылды</span><b>2023, наурыз</b><span>Claude алғаш рет шықты</span><b>2023, шілде</b><span>Claude 2</span><b>2024, наурыз</b><span>Claude 3: Haiku, Sonnet, Opus</span><b>2025</b><span>Claude 4 буыны</span><b>2026</b><span>Claude 5 буыны</span></div></div></section>
+
+
+
+
+
+
+
+<section class="slide dm" data-s="code"><div class="tag">Claude Code · код</div><h2>Код жазып, жобаны іске қосады</h2><p class="cap">Сіз қарапайым тілмен айтасыз, Claude кодты жазып жобаны іске қосады</p>
+<div class="win"><div class="vbar"><span>тест-ойын — Claude Code</span><span class="wc2"><b>—</b><b>▢</b><b>✕</b></span></div>
+<div class="st vb"><div class="prompt"><b>❯</b><span class="pr"></span></div>
+<div class="vgrid"><div class="exp"><div class="eh">ЖОБА</div><div class="fi on">index.html</div><div class="fi">style.css</div><div class="fi">README.md</div></div>
+<div><div class="etab"><span>index.html</span><span class="run">▶ Іске қосу</span></div><div class="code"></div></div>
+<div class="pvw"><div class="mb">🔒 localhost:3000</div><div class="pvb"><h3>7А тест-ойыны</h3><p>Абай қай жылы туған?</p><span class="b b1">1845</span><span class="b">1850</span><p class="sco">Ұпай: 0</p></div></div></div>
+<div class="term2"><div>$ npx serve</div><div class="g">✓ http://localhost:3000 жұмыс істеп тұр</div></div>
+<div class="sbar"><span>● Claude Code</span><span>HTML · UTF-8</span></div>
+<svg class="cur" width="34" height="34" viewBox="0 0 24 24" aria-label="Меңзер"><path d="M3 2l7 19 3-8 8-3z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg></div></div>
+<button class="rp" data-r="code">↻ Қайта ойнату</button></section>
+
+<section class="slide dk"><div class="in"><div class="tag">Pro құралы</div><h2>Claude in Chrome</h2><p>Chrome браузеріндегі агент. Ол сіздің орныңызға сайттарды ашып, батырмаларды басып, формаларды толтыра алады.</p><p class="sb">Мысалы, бірнеше сайттан ақпарат жинау немесе форма толтыру сияқты қайталанатын жұмыстарға ыңғайлы.</p><div class="cards" style="margin-top:24px"><div class="card"><h3>Сайт ашады</h3></div><div class="card"><h3>Батырма басады</h3></div><div class="card"><h3>Форма толтырады</h3></div></div></div></section>
+
+<section class="slide dm" data-s="web"><div class="tag">Claude in Chrome · 1/4</div><h2>Google Forms-ты толтырады</h2><p class="cap">Claude Google Forms сауалнамасын сіздің орныңызға толтырады</p><div class="win"><div class="ctab"><span class="tb2">Олимпиадаға өтінім — Google Forms</span><span>+</span><span class="wc2"><b>—</b><b>▢</b><b>✕</b></span></div><div class="ctool"><span>‹</span><span>›</span><span>↻</span><div class="addr">🔒 docs.google.com/forms</div><span>⋮</span></div><div class="st page"><div class="chip2">● Claude сауалнаманы толтырып жатыр…</div><div class="gf"><div class="gfh"><h3>Олимпиадаға өтінім</h3><p>7-сынып</p></div><div class="gfq fg"><label>Аты-жөніңіз *</label><div class="fld"><span></span></div></div><div class="gfq"><label>Сынып *</label><div class="ro"><i></i>6Б</div><div class="ro r7"><i></i>7А</div><div class="ro"><i></i>8В</div></div><div class="gfq fg"><label>Реферат тақырыбы</label><div class="fld"><span></span></div></div><div class="gfb"><span class="sub gsub">Жіберу</span><span class="gok">✓ Жауабыңыз жазылды</span></div></div><svg class="cur" width="34" height="34" viewBox="0 0 24 24" aria-label="Меңзер"><path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div></div><button class="rp" data-r="web">↻ Қайта ойнату</button></section>
+
+<section class="slide dm" data-s="web2"><div class="tag">Claude in Chrome · 2/4</div><h2>Бірнеше платформадан ақпарат жинайды</h2><p class="cap">Уикипедия, YouTube және Google арасында жүріп, ақпарат жинайды</p><div class="win"><div class="ctab"><span class="tb2">Уикипедия</span><span class="tb2 off">YouTube</span><span class="tb2 off">Google</span><span>+</span><span class="wc2"><b>—</b><b>▢</b><b>✕</b></span></div><div class="ctool"><span>‹</span><span>›</span><span>↻</span><div class="addr">🔒 kk.wikipedia.org</div><span>⋮</span></div><div class="st page"><div class="chip2">● Claude ақпарат жинап жатыр…</div><div class="cols"><div class="sitev"><div class="blk on"><div class="wk"><h3>Абай Құнанбайұлы</h3><p><span class="sn">Абай Құнанбайұлы (1845–1904) — қазақтың ұлы ақыны.</span> Жазба әдебиеттің негізін салушы.</p></div></div><div class="blk"><div class="ytl2"><b>▶ YouTube</b></div><div class="yvr"><div class="vthumb">▶</div><div><div><span class="sn">«Абай — өмірбаяны» · 7 мин</span></div><div class="ch">Қазақ әдебиеті арнасы</div></div></div></div><div class="blk"><div class="gg"><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></div><div class="gres"><u>Абайдың қара сөздері</u><p><span class="sn">«Қара сөздер» — Абайдың негізгі шығармасы.</span></p></div></div></div><div class="notes"><h4>Жиналған ақпарат</h4><ul class="nl"></ul></div></div><svg class="cur" width="34" height="34" viewBox="0 0 24 24" aria-label="Меңзер"><path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div></div><button class="rp" data-r="web2">↻ Қайта ойнату</button></section>
+
+<section class="slide dm" data-s="web3"><div class="tag">Claude in Chrome · 3/4</div><h2>YouTube-та тізімге сақтайды</h2><p class="cap">YouTube-тан бейнені тауып, сабақ тізіміне сақтайды</p><div class="win"><div class="ctab"><span class="tb2">Абай — YouTube</span><span>+</span><span class="wc2"><b>—</b><b>▢</b><b>✕</b></span></div><div class="ctool"><span>‹</span><span>›</span><span>↻</span><div class="addr">🔒 youtube.com/watch</div><span>⋮</span></div><div class="st page"><div class="chip2">● Claude бейнені тізімге сақтап жатыр…</div><div class="yt"><div class="ytl2"><b>▶ YouTube</b></div><div class="ytm"><div class="vp"><span>▶</span></div><div class="ytt">Абай — өмірбаяны</div><div class="yta"><span>👍 Ұнайды</span><span class="sv">Сақтау</span></div><div class="pl2"><div>☐ Кейінірек қарау</div><div class="pp7">☐ Сабақ материалдары</div><div>☐ Тарих</div></div><div class="toast">✓ «Сабақ материалдары» тізіміне сақталды</div></div></div><svg class="cur" width="34" height="34" viewBox="0 0 24 24" aria-label="Меңзер"><path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div></div><button class="rp" data-r="web3">↻ Қайта ойнату</button></section>
+
+<section class="slide dm" data-s="web4"><div class="tag">Claude in Chrome · 4/4</div><h2>WhatsApp Web-те хабарлама жібереді</h2><p class="cap">WhatsApp Web-те бір хабарламаны үш чатқа жібереді</p><div class="win"><div class="ctab"><span class="tb2">WhatsApp Web</span><span>+</span><span class="wc2"><b>—</b><b>▢</b><b>✕</b></span></div><div class="ctool"><span>‹</span><span>›</span><span>↻</span><div class="addr">🔒 web.whatsapp.com</div><span>⋮</span></div><div class="st page"><div class="chip2">● Claude хабарламаларды жіберіп жатыр…</div><div class="wa"><div class="wl"><div class="wch on" data-n="7А ата-аналар"><b>7А ата-аналар</b><span>Чат</span></div><div class="wch" data-n="7Б ата-аналар"><b>7Б ата-аналар</b><span>Чат</span></div><div class="wch" data-n="8А ата-аналар"><b>8А ата-аналар</b><span>Чат</span></div></div><div class="wr"><div class="wh"><span class="wn">7А ата-аналар</span></div><div class="wm"></div><div class="wcm"><div class="wcp"><span></span></div><div class="wsd">➤</div></div></div></div><svg class="cur" width="34" height="34" viewBox="0 0 24 24" aria-label="Меңзер"><path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div></div><button class="rp" data-r="web4">↻ Қайта ойнату</button></section>
+
+
+
+<section class="slide dk"><div class="in"><div class="tag">Pro құралы</div><h2>Claude for Microsoft 365</h2><p>Microsoft бағдарламаларының ішінде жұмыс істейтін Claude. Оған мыналар кіреді:</p><div class="cards" style="margin-top:24px"><div class="card"><h3>Excel</h3><p>Формула, деректерді тазалау, есептеу</p></div><div class="card"><h3>PowerPoint</h3><p>Слайд дайындау</p></div><div class="card"><h3>Word</h3><p>Мәтінді жазу және өңдеу</p></div><div class="card"><h3>Outlook</h3><p>Хатты сұрыптау, жауап жазу</p></div></div></div></section>
+
+<section class="slide dm" data-s="word"><div class="tag">Microsoft 365 · Word · 1/4</div><h2>Реферат жазады</h2><p class="cap">Тақырыпты айтасыз, Claude рефератты Word құжатына жазады</p>
+<div class="win"><div class="wt"><span>Реферат.docx — Word</span><span class="wc2"><b>—</b><b>▢</b><b>✕</b></span></div>
+<div class="wtabs"><span>Файл</span><span class="on">Басты</span><span>Кірістіру</span><span>Дизайн</span><span>Макет</span></div>
+<div class="wrib"><span class="bx">Calibri</span><span class="bx">14</span><b>B</b><i>I</i><u>U</u><span>≡</span><span>☰</span></div>
+<div class="st wdesk"><div class="ctag">✦ Claude жазып жатыр</div><div class="paper"><div class="pt"></div><div class="ps"></div><p class="pp"></p><p class="pp"></p><p class="pp"></p></div></div>
+<div class="wsb"><span>1 бет</span><span class="sw">Сөз саны: 0</span><span>Қазақша</span></div></div>
+<button class="rp" data-r="word">↻ Қайта ойнату</button></section>
+
+<section class="slide dm" data-s="excel"><div class="tag">Microsoft 365 · Excel · 2/4</div><h2>Кестені өзі есептейді</h2><p class="cap">Деректер енгізіледі, Claude формуланы жазып диаграмма жасайды</p>
+<div class="win"><div class="xt"><span>Баға журналы.xlsx — Excel</span><span class="wc2"><b>—</b><b>▢</b><b>✕</b></span></div>
+<div class="xtabs"><span>Файл</span><span class="on">Басты</span><span>Кірістіру</span><span>Формулалар</span></div>
+<div class="st"><div class="fxr"><span class="nb">A1</span><b>fx</b><span class="fxt"></span></div>
+<table class="xg"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+<tr><th>1</th><td data-c="A1"></td><td data-c="B1"></td><td data-c="C1"></td><td data-c="D1"></td></tr>
+<tr><th>2</th><td data-c="A2"></td><td data-c="B2"></td><td data-c="C2"></td><td data-c="D2"></td></tr>
+<tr><th>3</th><td data-c="A3"></td><td data-c="B3"></td><td data-c="C3"></td><td data-c="D3"></td></tr>
+<tr><th>4</th><td data-c="A4"></td><td data-c="B4"></td><td data-c="C4"></td><td data-c="D4"></td></tr></table>
+<div class="chartw"><h4>Орташа баға</h4><div class="chart"><div class="bc"><div class="bar2" data-v="4.5"></div>Айгерім</div><div class="bc"><div class="bar2" data-v="4"></div>Нұрлан</div><div class="bc"><div class="bar2" data-v="5"></div>Дана</div></div></div></div>
+<div class="stabs">Парақ1</div></div>
+<button class="rp" data-r="excel">↻ Қайта ойнату</button></section>
+
+<section class="slide dm" data-s="excel2"><div class="tag">Microsoft 365 · Excel · 3/4</div><h2>Деректерді тазалайды</h2><p class="cap">Қате және қайталанған деректерді тауып, түзетеді</p><div class="win"><div class="xt"><span>Оқушылар.xlsx — Excel</span><span class="wc2"><b>—</b><b>▢</b><b>✕</b></span></div><div class="xtabs"><span>Файл</span><span class="on">Басты</span><span>Деректер</span><span>Формулалар</span></div><div class="st"><div class="fxr"><span class="nb">A2</span><b>fx</b><span class="fxt"></span></div><table class="xg"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>1</th><td data-c="A1">Оқушы</td><td data-c="B1">Сынып</td><td data-c="C1">Балл</td></tr><tr><th>2</th><td data-c="A2"> айгерім </td><td data-c="B2">7a</td><td data-c="C2">85</td></tr><tr><th>3</th><td data-c="A3">НҰРЛАН</td><td data-c="B3">7А</td><td data-c="C3">78</td></tr><tr><th>4</th><td data-c="A4">Дана</td><td data-c="B4">7А</td><td data-c="C4"></td></tr><tr><th>5</th><td data-c="A5">нұрлан</td><td data-c="B5">7А</td><td data-c="C5">78</td></tr><tr><th>6</th><td data-c="A6">Айдар</td><td data-c="B6">7 А</td><td data-c="C6">91</td></tr></table><div class="stat">Таза емес деректер бар</div></div><div class="stabs">Парақ1</div></div><button class="rp" data-r="excel2">↻ Қайта ойнату</button></section>
+
+<section class="slide dm" data-s="ppt"><div class="tag">Microsoft 365 · PowerPoint · 4/4</div><h2>Слайд дайындайды</h2><p class="cap">Тақырып бойынша слайдтарды жасайды</p><div class="win"><div class="wt ppt"><span>Абай.pptx — PowerPoint</span><span class="wc2"><b>—</b><b>▢</b><b>✕</b></span></div><div class="wtabs ppt"><span>Файл</span><span class="on">Басты</span><span>Кірістіру</span><span>Дизайн</span></div><div class="st pg"><div class="thm"><div class="th"><i>1</i><div class="tc on">Абай</div></div><div class="th t2"><i>2</i><div class="tc">Өмірі</div></div><div class="th t3"><i>3</i><div class="tc">Шығармалары</div></div></div><div class="cvs"><div class="sld"><div class="s1"></div><div class="s2"></div><ul class="s3"><li></li><li></li><li></li></ul></div></div><span class="ctag">✦ Claude жасап жатыр</span></div><div class="wsb"><span>3 слайд</span><span>Қазақша</span></div></div><button class="rp" data-r="ppt">↻ Қайта ойнату</button></section>
+
+
+
+<section class="slide dk"><div class="in"><div class="tag">Біріктіру</div><h2>Басқа бағдарламалармен біріктіру</h2><p>Claude коннекторлар арқылы өзіңіз қолданатын қосымшаларға қосылады: файл іздейді, хат жазады, күнтізбені басқарады.</p><div class="chips"><span>Google Drive</span><span>Gmail</span><span>Google Calendar</span><span>Slack</span><span>Picsart (видео)</span><span>Canva</span><span>Figma</span><span>Microsoft 365</span><span>Jira · Confluence</span><span>Asana</span><span>HubSpot</span><span>Linear</span></div><p class="sb">Коннекторлар мыңнан астам. Төменде 5 мысал.</p></div></section>
+
+<section class="slide dm" data-s="gd1"><div class="tag">Google Drive · 1/2</div><h2>Файлды тауып, қорытады</h2><p class="cap">Диск ішінен файлды тауып, мазмұнын қысқаша айтады</p><div class="win"><div class="ab" style="background:#1A73E8"><span>Google Диск</span><span class="wc2"><b>—</b><b>▢</b><b>✕</b></span></div><div class="st ap"><div class="chip2">● Claude Диск ішінен іздеп жатыр…</div><div class="gx"><div class="gq"><span></span></div><div class="fls"><div class="fr" data-k="1"><span>📄 Абай_презентациясы.pptx</span><i>12 слайд</i></div><div class="fr" data-k="1"><span>📄 Абай_өмірбаяны.docx</span><i>2 бет</i></div><div class="fr"><span>📊 Баға_журналы.xlsx</span><i>Excel</i></div><div class="fr"><span>📄 Емтихан_кестесі.docx</span><i>Word</i></div></div><div class="sm"><b>✦ Claude қорытындысы:</b><span class="smt"></span></div></div><svg class="cur" width="34" height="34" viewBox="0 0 24 24" aria-label="Меңзер"><path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div></div><button class="rp" data-r="gd1">↻ Қайта ойнату</button></section>
+
+<section class="slide dm" data-s="gd2"><div class="tag">Google Drive · 2/2</div><h2>Файлды Дискіге сақтайды</h2><p class="cap">Дайын құжатты қажетті папкаға сақтайды</p><div class="win"><div class="ab" style="background:#1A73E8"><span>Google Диск</span><span class="wc2"><b>—</b><b>▢</b><b>✕</b></span></div><div class="st ap"><div class="chip2">● Claude файлды Дискіге сақтап жатыр…</div><div class="gx"><div class="gcr">Менің дискім › 7А сыныбы</div><div class="fls"><div class="fr"><span>📊 Тест_нәтижелері.xlsx</span><i>Бүгін</i></div><div class="fr"><span>📄 Сабақ_жоспары.docx</span><i>Кеше</i></div><div class="fr nw"><span>📄 Абай_тест.docx</span><i class="st2">Жүктелуде…</i></div><div class="prg2"><i></i></div></div></div><svg class="cur" width="34" height="34" viewBox="0 0 24 24" aria-label="Меңзер"><path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div></div><button class="rp" data-r="gd2">↻ Қайта ойнату</button></section>
+
+<section class="slide dm" data-s="gm1"><div class="tag">Gmail · 1/2</div><h2>Ата-ананың сұрағына жауап береді</h2><p class="cap">Ата-ананың сұрақтарына бірінен соң бірі жауап жазып, кері байланыс жасайды</p><div class="win"><div class="ab" style="background:#C5221F"><span>Gmail</span></div><div class="st ap"><div class="chip2">● Claude ата-ананың сұрақтарына жауап жазып жатыр…</div><div class="gx2"><div class="gl"><div class="gm on"><b>Ата-ана</b> Сынып саяхаты</div><div class="gm"><b>Ата-ана</b> Үй жұмысы</div><div class="gm"><b>Мектеп</b> Кесте өзгерді</div></div><div class="gr"><div class="gh">Сынып саяхаты</div><div class="qa q">Саяхат қашан болады?</div><div class="qa a"><b>✦ Claude:</b> <span class="at"></span></div><div class="qa q">Ақысы қанша?</div><div class="qa a"><b>✦ Claude:</b> <span class="at"></span></div><div class="qa q">Тамақ алу керек пе?</div><div class="qa a"><b>✦ Claude:</b> <span class="at"></span></div></div></div><svg class="cur" width="34" height="34" viewBox="0 0 24 24" aria-label="Меңзер"><path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div></div><button class="rp" data-r="gm1">↻ Қайта ойнату</button></section>
+
+<section class="slide dm" data-s="gm2"><div class="tag">Gmail · 2/2</div><h2>Жауап жобасын жазады</h2><p class="cap">Ата-анаға жауап жобасын жазады, жіберуді сізге қалдырады</p><div class="win"><div class="ab" style="background:#C5221F"><span>Gmail · Жаңа хат</span><span class="wc2"><b>—</b><b>▢</b><b>✕</b></span></div><div class="st ap"><div class="chip2">● Claude жауап жобасын жазып жатыр…</div><div class="cmp"><div class="cr1"><b>Кімге</b><span>ata-ana@example.kz</span></div><div class="cr1"><b>Тақырып</b><span class="sj"></span></div><div class="cbd"><span class="bt"></span></div><div class="cf">Жоба <span class="pill">✓ Сақталды</span></div></div><svg class="cur" width="34" height="34" viewBox="0 0 24 24" aria-label="Меңзер"><path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div></div><button class="rp" data-r="gm2">↻ Қайта ойнату</button></section>
+
+<section class="slide dm" data-s="gc1"><div class="tag">Google Calendar · 1/2</div><h2>Бос уақытты табады</h2><p class="cap">Күнтізбені қарап, бос уақытты табады</p><div class="win"><div class="ab" style="background:#1A73E8"><span>Google Күнтізбе</span><span class="wc2"><b>—</b><b>▢</b><b>✕</b></span></div><div class="st ap"><div class="chip2">● Claude күнтізбені қарап жатыр…</div><div class="gx"><table class="cal"><tr><th></th><th>Дс</th><th>Сс</th><th>Ср</th><th>Бс</th><th>Жм</th></tr><tr><td>10:00</td><td><span class="ev">Сабақ 7А</span></td><td></td><td><span class="ev">Сабақ 6Б</span></td><td></td><td></td></tr><tr><td>12:00</td><td></td><td><span class="ev">Жиналыс</span></td><td></td><td></td><td></td></tr><tr><td>14:00</td><td></td><td></td><td class="free"></td><td><span class="ev">Консультация</span></td><td></td></tr><tr><td>16:00</td><td></td><td></td><td></td><td></td><td><span class="ev">Тексеру</span></td></tr></table></div><svg class="cur" width="34" height="34" viewBox="0 0 24 24" aria-label="Меңзер"><path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div></div><button class="rp" data-r="gc1">↻ Қайта ойнату</button></section>
+
+<section class="slide dm" data-s="gc2"><div class="tag">Google Calendar · 2/2</div><h2>Жиналыс қосады</h2><p class="cap">Жаңа жиналысты күнтізбеге қосады</p><div class="win"><div class="ab" style="background:#1A73E8"><span>Google Күнтізбе</span><span class="wc2"><b>—</b><b>▢</b><b>✕</b></span></div><div class="st ap"><div class="chip2">● Claude іс-шара қосып жатыр…</div><div class="gx"><table class="cal"><tr><th></th><th>Дс</th><th>Сс</th><th>Ср</th><th>Бс</th><th>Жм</th></tr><tr><td>10:00</td><td><span class="ev show">Сабақ 7А</span></td><td></td><td><span class="ev show">Сабақ 6Б</span></td><td></td><td></td></tr><tr><td>12:00</td><td></td><td><span class="ev show">Жиналыс</span></td><td></td><td></td><td></td></tr><tr><td>14:00</td><td></td><td></td><td class="free2"><span class="ev nw2">Ата-аналар жиналысы</span></td><td><span class="ev show">Консультация</span></td><td></td></tr><tr><td>16:00</td><td></td><td></td><td></td><td></td><td><span class="ev show">Тексеру</span></td></tr></table></div><div class="dlg"><h5>Жаңа іс-шара</h5><div class="fg"><label>Атауы</label><div class="fld"><span></span></div></div><div class="fg"><label>Күні</label><div class="fld"><span></span></div></div><div class="fg"><label>Уақыты</label><div class="fld"><span></span></div></div><span class="sub">Сақтау</span></div><svg class="cur" width="34" height="34" viewBox="0 0 24 24" aria-label="Меңзер"><path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div></div><button class="rp" data-r="gc2">↻ Қайта ойнату</button></section>
+
+<section class="slide dm" data-s="cv1"><div class="tag">Canva</div><h2>Постер жасайды</h2><p class="cap">Постердің мәтінін жазып, түсі мен безендіруін келтіреді</p><div class="win"><div class="ab" style="background:#7D2AE8"><span>Canva · Постер</span><span class="wc2"><b>—</b><b>▢</b><b>✕</b></span></div><div class="st ap"><div class="chip2">✦ Claude постер жасап жатыр…</div><div class="cvg"><div class="cvt"><span>▢</span><span>T</span><span>◎</span></div><div class="cvw"><div class="cvp"><div class="cs"></div><div class="ct1"></div><div class="ct2"></div></div></div></div><svg class="cur" width="34" height="34" viewBox="0 0 24 24" aria-label="Меңзер"><path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div></div><button class="rp" data-r="cv1">↻ Қайта ойнату</button></section>
+
+
+
+<section class="slide dm" data-s="vd1"><div class="tag">Видеомонтаж · 1/2</div><h2>Клиптерден видео жинайды</h2><p class="cap">Клиптерді тізбектеп, тақырып қойып, видео жинайды</p><div class="win"><div class="ab" style="background:#2B2B33"><span>Видеомонтаж</span><span class="wc2"><b>—</b><b>▢</b><b>✕</b></span></div><div class="st ap"><div class="chip2">● Claude видео жинап жатыр…</div><div class="vg"><div class="vtop"><div class="bin"><div class="cl">Клип 1</div><div class="cl">Клип 2</div><div class="cl">Клип 3</div></div><div class="mon"><div class="scr"><div class="cp"></div></div></div></div><div class="tlw"><div class="trk"><span class="lb">Видео</span><div class="lane"><div class="tb v1">Клип 1</div><div class="tb v2">Клип 2</div><div class="tb v3">Клип 3</div></div></div><div class="trk"><span class="lb">Тақырып</span><div class="lane"><div class="tb tt">Абай оқулары</div></div></div><div class="trk"><span class="lb">Субтитр</span><div class="lane"><div class="tb s1">Абай — ұлы ақын</div><div class="tb s2">Қара сөздер</div></div></div><div class="trk"><span class="lb">Музыка</span><div class="lane"><div class="tb au"></div></div></div><div class="ph"></div></div><div class="vx"><span class="sub exp">Экспорт</span><div class="prg3"><i></i></div></div></div><svg class="cur" width="34" height="34" viewBox="0 0 24 24" aria-label="Меңзер"><path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div></div><button class="rp" data-r="vd1">↻ Қайта ойнату</button></section>
+
+<section class="slide dm" data-s="vd2"><div class="tag">Видеомонтаж · 2/2</div><h2>Субтитр мен музыка қосады</h2><p class="cap">Субтитр мен музыка қосып, видеоны экспорттайды</p><div class="win"><div class="ab" style="background:#2B2B33"><span>Видеомонтаж</span><span class="wc2"><b>—</b><b>▢</b><b>✕</b></span></div><div class="st ap"><div class="chip2">● Claude субтитр мен музыка қосып жатыр…</div><div class="vg"><div class="vtop"><div class="bin"><div class="cl">Клип 1</div><div class="cl">Клип 2</div><div class="cl">Клип 3</div></div><div class="mon"><div class="scr"><div class="cp"></div></div></div></div><div class="tlw"><div class="trk"><span class="lb">Видео</span><div class="lane"><div class="tb v1">Клип 1</div><div class="tb v2">Клип 2</div><div class="tb v3">Клип 3</div></div></div><div class="trk"><span class="lb">Тақырып</span><div class="lane"><div class="tb tt">Абай оқулары</div></div></div><div class="trk"><span class="lb">Субтитр</span><div class="lane"><div class="tb s1">Абай — ұлы ақын</div><div class="tb s2">Қара сөздер</div></div></div><div class="trk"><span class="lb">Музыка</span><div class="lane"><div class="tb au"></div></div></div><div class="ph"></div></div><div class="vx"><span class="sub exp">Экспорт</span><div class="prg3"><i></i></div></div></div><svg class="cur" width="34" height="34" viewBox="0 0 24 24" aria-label="Меңзер"><path d="M3 2l7 19 3-8 8-3z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div></div><button class="rp" data-r="vd2">↻ Қайта ойнату</button></section>
+
+
+
+</div>
+<div class="nv"><button id="pv" aria-label="Алдыңғы">‹</button><span id="pg">1</span><button id="nx" aria-label="Келесі">›</button></div>
+
+<script>
+var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+async function typ(ck,el,txt,ms,cb){el.classList.add('cr');for(var i=0;i<txt.length;i++){ck();el.textContent+=txt[i];if(cb)cb();await sleep(ms)}el.classList.remove('cr')}
+async function w(ck,ms){await sleep(ms);ck()}
+async function mvTo(ck,st,el,dx){var cur=st.querySelector('.cur'),r=el.getBoundingClientRect(),p=st.getBoundingClientRect();cur.style.left=(r.left-p.left+(dx||30))+'px';cur.style.top=(r.top-p.top+r.height*.5)+'px';await w(ck,900)}
+function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/("[^"]*")/g,'<i class="s">$1</i>').replace(/(&lt;\/?[a-z0-9]+|\/?&gt;)/g,'<i class="t">$1</i>').replace(/\b(let|function)\b/g,'<i class="k">$1</i>').replace(/ (onclick|id)=/g,' <i class="a">$1</i>=')}
+var S={};
+S.web=async function(st,ck){
+var g=st.querySelectorAll('.fg'),d=['Айгерім С.','7А',null,'Абай Құнанбайұлы'];
+await w(ck,900);
+for(var i=0;i<4;i++){var fl=g[i].querySelector('.fld');await mvTo(ck,st,fl,40);g[i].classList.add('foc');
+if(i==2){fl.parentNode.classList.add('open');await w(ck,700);var o=fl.querySelector('.o2');await mvTo(ck,st,o,30);o.classList.add('hv');await w(ck,500);fl.querySelector('span').textContent='Қазақ әдебиеті';fl.parentNode.classList.remove('open')}
+else{await typ(ck,fl.querySelector('span'),d[i],85)}
+await w(ck,300);g[i].classList.remove('foc')}
+var c=st.querySelector('.chk');await mvTo(ck,st,c.querySelector('i'),10);c.classList.add('on');await w(ck,500);
+var b=st.querySelector('.sub');await mvTo(ck,st,b,40);b.classList.add('press');await w(ck,250);b.classList.remove('press');
+st.querySelector('.okb').classList.add('show')};
+S.code=async function(st,ck){
+var L=['<h1>7А тест-ойыны</h1>','<p>Абай қай жылы туған?</p>','<button onclick="ball()">1845</button>','<button>1850</button>','<p id="s">Ұпай: 0</p>','<scr'+'ipt>','  let n = 0;','  function ball() {','    n++;','    s.textContent = "Ұпай: " + n;','  }','</scr'+'ipt>'];
+var ed=st.querySelector('.code');
+await w(ck,900);
+await typ(ck,st.querySelector('.pr'),'Абай туралы тест-ойын жобасын жаса',55);await w(ck,700);
+for(var i=0;i<L.length;i++){var d=document.createElement('div');d.className='ln';ed.appendChild(d);await typ(ck,d,L[i],22);d.innerHTML=hl(L[i])}
+await w(ck,600);var run=st.querySelector('.run');await mvTo(ck,st,run,20);run.classList.add('on');
+var tl=st.querySelectorAll('.term2 div');tl[0].classList.add('show');await w(ck,900);tl[1].classList.add('show');
+st.querySelector('.pvw').classList.add('show');await w(ck,1300);
+var b=st.querySelector('.b1');await mvTo(ck,st,b,20);b.classList.add('good');st.querySelector('.sco').textContent='Ұпай: 1'};
+S.word=async function(st,ck){
+var P=st.querySelectorAll('.paper>*'),sw=st.parentNode.querySelector('.sw'),pa=st.querySelector('.paper');
+var T=['Абай Құнанбайұлы','Реферат','Абай Құнанбайұлы (1845–1904) — қазақтың ұлы ақыны, ойшылы және жазба әдебиетінің негізін салушы.','Ол Шыңғыстау өңірінде дүниеге келген. Абайдың өлеңдері мен «Қара сөздері» адамды білімге, еңбекке және адал өмірге үндейді.','Абай орыс ақындарының шығармаларын қазақ тіліне аударып, екі халықтың мәдениетін жақындастырды.'];
+var cb=function(){sw.textContent='Сөз саны: '+pa.textContent.trim().split(/\s+/).filter(Boolean).length};
+sw.textContent='Сөз саны: 0';await w(ck,900);
+for(var i=0;i<5;i++){await typ(ck,P[i],T[i],i<2?55:22,cb);await w(ck,250)}
+st.querySelector('.ctag').textContent='✓ Реферат дайын'};
+S.excel=async function(st,ck){
+var D=[['A1','Оқушы'],['B1','1-тоқсан'],['C1','2-тоқсан'],['D1','Орташа'],['A2','Айгерім'],['B2','5'],['C2','4'],['A3','Нұрлан'],['B3','4'],['C3','4'],['A4','Дана'],['B4','5'],['C4','5']];
+var nb=st.querySelector('.nb'),fx=st.querySelector('.fxt'),cell=function(c){return st.querySelector('[data-c="'+c+'"]')},prev=null;
+function sel(c){if(prev)prev.classList.remove('sel');prev=cell(c);prev.classList.add('sel');nb.textContent=c;fx.textContent=''}
+await w(ck,900);
+for(var i=0;i<D.length;i++){sel(D[i][0]);var el=cell(D[i][0]);await typ(ck,el,D[i][1],60,function(){fx.textContent=el.textContent})}
+var F={D2:['=AVERAGE(B2:C2)','4.5'],D3:['=AVERAGE(B3:C3)','4.0'],D4:['=AVERAGE(B4:C4)','5.0']};
+for(var k in F){sel(k);var e2=cell(k);await typ(ck,e2,F[k][0],k=='D2'?60:25,function(){fx.textContent=e2.textContent});await w(ck,500);e2.textContent=F[k][1]}
+await w(ck,600);var ch=st.querySelector('.chartw');ch.classList.add('show');await w(ck,100);
+ch.querySelectorAll('.bar2').forEach(function(b){b.style.height=(b.dataset.v/5*100)+'%'})};
+
+S.web2=async function(st,ck){
+var tabs=st.parentNode.querySelectorAll('.tb2'),ad=st.parentNode.querySelector('.addr'),bl=st.querySelectorAll('.blk'),ul=st.querySelector('.nl');
+var U=['example.kz/энциклопедия/abai','example.kz/кітапхана','example.kz/мектеп/сабақ'],N=['Өмір жылдары: 1845–1904','Негізгі шығарма: «Қара сөздер»','Сабақ: 7-сынып, 2 сағат'];
+function sa(k){tabs.forEach(function(t,i){t.classList.toggle('off',i!==k)});ad.textContent='🔒 '+U[k];bl.forEach(function(b,i){b.classList.toggle('on',i===k)})}
+sa(0);await w(ck,900);
+for(var k=0;k<3;k++){sa(k);await w(ck,700);var sn=bl[k].querySelector('.sn');await mvTo(ck,st,sn,30);sn.classList.add('hl');await w(ck,500);var li=document.createElement('li');ul.appendChild(li);await typ(ck,li,N[k],35);await w(ck,400)}
+st.querySelector('.notes h4').textContent='✓ 3 сайттан жиналды'};
+S.web3=async function(st,ck){
+await w(ck,900);var mn=st.querySelector('.mn');await mvTo(ck,st,mn,30);st.querySelector('.pn').classList.add('show');await w(ck,600);
+var c7=st.querySelector('.c7');await mvTo(ck,st,c7,40);c7.classList.add('hv');await w(ck,500);st.querySelector('.fl3').classList.add('show');await w(ck,700);
+var dl=st.querySelector('.dl');await mvTo(ck,st,dl,20);dl.classList.add('press');await w(ck,250);dl.classList.remove('press');
+st.querySelector('.prg i').classList.add('go');await w(ck,1700);st.querySelector('.done').classList.add('show')};
+S.web4=async function(st,ck){
+var g=st.querySelectorAll('.fg'),ul=st.querySelector('.nl'),cnt=st.querySelector('.cnt'),b=st.querySelector('.sub'),D=[['Айгерім С.','7А'],['Нұрлан Қ.','7А'],['Дана Т.','7Б']];
+await w(ck,900);
+for(var i=0;i<3;i++){for(var j=0;j<2;j++){var fl=g[j].querySelector('.fld'),sp=fl.querySelector('span');sp.textContent='';await mvTo(ck,st,fl,40);g[j].classList.add('foc');await typ(ck,sp,D[i][j],50);g[j].classList.remove('foc')}
+await mvTo(ck,st,b,40);b.classList.add('press');await w(ck,200);b.classList.remove('press');var li=document.createElement('li');li.textContent=D[i][0]+' — '+D[i][1];ul.appendChild(li);cnt.textContent=(i+1)+'/3';await w(ck,400)}
+st.querySelectorAll('.fld span').forEach(function(s){s.textContent=''})};
+S.web5=async function(st,ck){
+var V=st.querySelectorAll('.v');function sv(k){V.forEach(function(v,i){v.classList.toggle('on',i===k)})}
+await w(ck,900);var bx=st.querySelector('.sbx');await mvTo(ck,st,bx,60);await typ(ck,bx.querySelector('span'),'Абай Құнанбайұлы өмірбаяны',65);
+var b=st.querySelector('.gos');await mvTo(ck,st,b,30);b.classList.add('press');await w(ck,250);b.classList.remove('press');sv(1);
+var r=st.querySelectorAll('.rs>div');for(var i=0;i<3;i++){await w(ck,350);r[i].classList.add('show')}
+await mvTo(ck,st,r[0].querySelector('u'),30);r[0].classList.add('hv');await w(ck,500);sv(2);await w(ck,700);
+await typ(ck,st.querySelector('.smt'),' ақын, ойшыл; 1845–1904 жылдары өмір сүрген; негізгі шығармасы — «Қара сөздер».',30)};
+S.excel2=async function(st,ck){
+var c=function(x){return st.querySelector('[data-c="'+x+'"]')},nb=st.querySelector('.nb'),fx=st.querySelector('.fxt'),stt=st.querySelector('.stat'),prev=null;
+function sel(x){if(prev)prev.classList.remove('sel');prev=c(x);prev.classList.add('sel');nb.textContent=x;fx.textContent=c(x).textContent}
+await w(ck,900);stt.textContent='● Қателерді іздеп жатыр…';
+['A2','B2','A3','C4','A5','B5','C5','B6'].forEach(function(x){c(x).classList.add(x=='C4'?'warn':'bad')});await w(ck,1200);
+stt.textContent='● Түзетіп жатыр…';
+var F=[['A2','Айгерім'],['B2','7А'],['A3','Нұрлан'],['B6','7А']];
+for(var i=0;i<F.length;i++){sel(F[i][0]);var el=c(F[i][0]);await w(ck,400);el.textContent='';await typ(ck,el,F[i][1],70,function(){fx.textContent=el.textContent});el.classList.remove('bad');await w(ck,300)}
+['A5','B5','C5'].forEach(function(x){c(x).classList.remove('bad');c(x).classList.add('gone')});await w(ck,900);c('A5').parentNode.style.display='none';
+if(prev)prev.classList.remove('sel');stt.textContent='✓ Кесте тазаланды. Данада баға жоқ, өзіңіз тексеріңіз'};
+S.ppt=async function(st,ck){
+var P=[st.querySelector('.s1'),st.querySelector('.s2')].concat([].slice.call(st.querySelectorAll('.s3 li'))),T=['Абай Құнанбайұлы','Қазақтың ұлы ақыны','1845–1904 жылдары өмір сүрген','Өлеңдер мен «Қара сөздер» авторы','Жазба әдебиеттің негізін салушы'];
+await w(ck,900);for(var i=0;i<5;i++){await typ(ck,P[i],T[i],i<2?55:30);await w(ck,200)}
+await w(ck,500);st.querySelector('.t2').classList.add('show');await w(ck,600);st.querySelector('.t3').classList.add('show');st.querySelector('.ctag').textContent='✓ 3 слайд дайын'};
+S.mail=async function(st,ck){
+var m=st.querySelectorAll('.m'),tg=st.querySelectorAll('.tg'),L=[['Маңызды','r'],['Жауап күтеді','g'],['Жарнама','']],ct=st.querySelector('.ctag');
+await w(ck,900);for(var i=0;i<3;i++){tg[i].textContent=L[i][0];tg[i].className='tg '+L[i][1]+' show';await w(ck,600)}
+ct.textContent='● Жауап жазып жатыр…';await mvTo(ck,st,m[0],40);m[0].classList.add('sel2');
+st.querySelector('.rh').textContent='Ертеңгі жиналыс';await w(ck,400);
+await typ(ck,st.querySelector('.rb'),'Ертең сағат 15:00-де мұғалімдер жиналысы. Қатысуыңызды растаңыз.',20);
+st.querySelector('.rep').classList.add('show');await w(ck,500);
+await typ(ck,st.querySelector('.rt'),'Құрметті директор! Қатысамын, растаймын. Құрметпен, [Аты-жөні]',35);
+var b=st.querySelector('.snd');await mvTo(ck,st,b,30);b.classList.add('press');await w(ck,250);b.classList.remove('press');ct.textContent='✓ Жауап жіберілді'};
+
+function chip(st,x){var c=st.querySelector('.chip2');if(c)c.textContent=x}
+S.gd1=async function(st,ck){
+var rows=st.querySelectorAll('.fr'),q=st.querySelector('.gq span');await w(ck,900);await mvTo(ck,st,st.querySelector('.gq'),60);
+await typ(ck,q,'Абай',90);await w(ck,400);rows.forEach(function(r){if(!r.dataset.k)r.classList.add('dim')});await w(ck,700);
+await mvTo(ck,st,rows[0],80);rows[0].classList.add('sel');await w(ck,500);
+await typ(ck,st.querySelector('.smt'),' Абай туралы 2 файл табылды: презентация (12 слайд) және өмірбаян (2 бет).',30);chip(st,'✓ Дайын')};
+S.gd2=async function(st,ck){
+var nw=st.querySelector('.nw'),pr=st.querySelector('.prg2'),pi=pr.querySelector('i'),s2=st.querySelector('.st2');
+await w(ck,1000);nw.classList.add('show');pr.classList.add('show');await w(ck,500);pi.classList.add('go');await w(ck,1700);
+s2.textContent='✓ Сақталды';chip(st,'✓ Файл «7А сыныбы» папкасына сақталды')};
+S.gm1=async function(st,ck){
+var ms=st.querySelectorAll('.msg');await w(ck,900);await mvTo(ck,st,st.querySelector('.gm.on'),40);
+for(var i=0;i<ms.length;i++){await w(ck,700);ms[i].classList.add('show')}await w(ck,600);
+await typ(ck,st.querySelector('.smt'),' саяхат 20 желтоқсанда, ақысы 3000 теңге, жауап 15-ке дейін.',30);chip(st,'✓ Қорытынды дайын')};
+S.gm2=async function(st,ck){
+var sj=st.querySelector('.sj'),bt=st.querySelector('.bt');await w(ck,900);await mvTo(ck,st,sj,40);await typ(ck,sj,'Re: Үй жұмысы туралы',50);
+await mvTo(ck,st,bt,40);await typ(ck,bt,'Құрметті ата-ана! Үй жұмысы 15 желтоқсанға дейін тапсырылады. Сұрақ болса, жазыңыз. Құрметпен, [Аты-жөні]',25);
+st.querySelector('.pill').classList.add('show');chip(st,'✓ Жоба сақталды, хат жіберілген жоқ')};
+S.gc1=async function(st,ck){
+var ev=st.querySelectorAll('.ev'),fr=st.querySelector('.free');await w(ck,900);
+for(var i=0;i<ev.length;i++){ev[i].classList.add('show');await w(ck,450)}await w(ck,500);
+await mvTo(ck,st,fr,30);fr.classList.add('on');await typ(ck,fr,'Бос',80);chip(st,'✓ Бос уақыт: сәрсенбі 14:00–15:00')};
+S.gc2=async function(st,ck){
+var dl=st.querySelector('.dlg'),g=dl.querySelectorAll('.fg'),D=['Ата-аналар жиналысы','Сәрсенбі','14:00'];await w(ck,900);
+await mvTo(ck,st,st.querySelector('.free2'),30);dl.classList.add('show');await w(ck,500);
+for(var i=0;i<3;i++){var fl=g[i].querySelector('.fld');await mvTo(ck,st,fl,40);g[i].classList.add('foc');await typ(ck,fl.querySelector('span'),D[i],60);g[i].classList.remove('foc')}
+var b=dl.querySelector('.sub');await mvTo(ck,st,b,30);b.classList.add('press');await w(ck,250);b.classList.remove('press');
+dl.classList.remove('show');st.querySelector('.nw2').classList.add('show');chip(st,'✓ Іс-шара күнтізбеге қосылды')};
+S.cv1=async function(st,ck){
+var p=st.querySelector('.cvp');await w(ck,900);await typ(ck,st.querySelector('.ct1'),'Абай оқулары',70);await w(ck,300);
+await typ(ck,st.querySelector('.ct2'),'12 желтоқсан · 15:00 · Мектеп залы',35);await w(ck,500);
+st.querySelector('.cs').classList.add('on');await w(ck,700);p.classList.add('bg2');await w(ck,1000);chip(st,'✓ Постер дайын')};
+S.cv2=async function(st,ck){
+var nm=st.querySelector('.nm span'),ul=st.querySelector('.nl'),cnt=st.querySelector('.cnt'),N=['Айгерім С.','Нұрлан Қ.','Дана Т.'];await w(ck,900);
+for(var i=0;i<3;i++){nm.textContent='';await typ(ck,nm,N[i],70);await w(ck,500);var li=document.createElement('li');li.textContent=N[i]+' ✓';ul.appendChild(li);cnt.textContent=(i+1)+'/3'}
+var b=st.querySelector('.ex');await mvTo(ck,st,b,30);b.classList.add('press');await w(ck,250);b.classList.remove('press');chip(st,'✓ 3 сертификат PDF-ке жүктелді')};
+S.nt1=async function(st,ck){
+var it=st.querySelectorAll('.nsd div'),q=st.querySelector('.nsb2 span'),pg=st.querySelector('.pgc');await w(ck,900);
+await mvTo(ck,st,st.querySelector('.nsb2'),60);await typ(ck,q,'жоспар',90);await w(ck,400);
+it.forEach(function(d,i){if(i)d.classList.add('dim')});it[0].classList.add('on');await w(ck,600);await mvTo(ck,st,it[0],40);pg.classList.add('show');await w(ck,800);
+await typ(ck,st.querySelector('.smt'),' 4 кезең, барлығы 45 минут: қызықтыру, жаңа тақырып, жаттығу, қорытынды.',30);chip(st,'✓ Беттен қорытынды жасалды')};
+S.nt2=async function(st,ck){
+var r=st.querySelector('.nr'),c=r.querySelectorAll('td'),pl=r.querySelector('.pl'),D=['Абай өлеңін жаттау','7А','15.12'];await w(ck,900);r.classList.add('show');
+for(var i=0;i<3;i++){await mvTo(ck,st,c[i],30);await typ(ck,c[i],D[i],50)}
+await w(ck,400);pl.textContent='Жаңа';await w(ck,900);pl.textContent='Орындалуда';pl.classList.add('pg2');chip(st,'✓ Жол қосылды, күйі жаңартылды')};
+
+S.vd1=async function(st,ck){
+var cl=st.querySelectorAll('.cl'),ph=st.querySelector('.ph'),lane=st.querySelector('.lane'),tl=st.querySelector('.tlw'),B=['.v1','.v2','.v3'];
+await w(ck,900);for(var i=0;i<3;i++){await mvTo(ck,st,cl[i],20);cl[i].style.outline='2px solid #fff';await w(ck,300);st.querySelector(B[i]).classList.add('show');await w(ck,400)}
+st.querySelector('.tt').classList.add('show');st.querySelector('.cp').textContent='Абай оқулары';await w(ck,700);
+var tr=tl.getBoundingClientRect(),lr=lane.getBoundingClientRect();ph.style.left=(lr.left-tr.left)+'px';await w(ck,100);
+ph.style.left=(lr.left-tr.left+lr.width*.9)+'px';await w(ck,3200);chip(st,'✓ Видео дайын · 0:45')};
+S.vd2=async function(st,ck){
+['.v1','.v2','.v3','.tt'].forEach(function(x){st.querySelector(x).classList.add('show')});
+var cp=st.querySelector('.cp'),sub=st.querySelectorAll('.s1,.s2'),au=st.querySelector('.au'),ex=st.querySelector('.exp'),pi=st.querySelector('.prg3 i');
+await w(ck,1000);sub[0].classList.add('show');await typ(ck,cp,'Абай — қазақтың ұлы ақыны',45);await w(ck,500);
+sub[1].classList.add('show');cp.textContent='';await typ(ck,cp,'«Қара сөздер» — оның ойлары',45);await w(ck,500);
+au.classList.add('show');chip(st,'● Музыка қосылды');await w(ck,900);
+await mvTo(ck,st,ex,30);ex.classList.add('press');await w(ck,250);ex.classList.remove('press');chip(st,'● Экспорттап жатыр…');pi.classList.add('go');await w(ck,1800);chip(st,'✓ MP4 файл дайын')};
+
+S.web=async function(st,ck){
+var g=st.querySelectorAll('.fg'),D=['Айгерім С.','Абай Құнанбайұлы'];await w(ck,900);
+var f=g[0].querySelector('.fld');await mvTo(ck,st,f,40);g[0].classList.add('foc');await typ(ck,f.querySelector('span'),D[0],85);g[0].classList.remove('foc');
+var r=st.querySelector('.r7');await mvTo(ck,st,r.querySelector('i'),10);r.classList.add('on');await w(ck,500);
+f=g[1].querySelector('.fld');await mvTo(ck,st,f,40);g[1].classList.add('foc');await typ(ck,f.querySelector('span'),D[1],70);g[1].classList.remove('foc');
+var b=st.querySelector('.gsub');await mvTo(ck,st,b,40);b.classList.add('press');await w(ck,250);b.classList.remove('press');
+st.querySelector('.gok').classList.add('show');chip(st,'✓ Сауалнама жіберілді')};
+S.web2=async function(st,ck){
+var tabs=st.parentNode.querySelectorAll('.tb2'),ad=st.parentNode.querySelector('.addr'),bl=st.querySelectorAll('.blk'),ul=st.querySelector('.nl');
+var U=['kk.wikipedia.org','youtube.com/results','google.com/search'],N=['Өмір жылдары: 1845–1904','Бейне: «Абай — өмірбаяны», 7 мин','Негізгі шығарма: «Қара сөздер»'];
+function sa(k){tabs.forEach(function(t,i){t.classList.toggle('off',i!==k)});ad.textContent='🔒 '+U[k];bl.forEach(function(b,i){b.classList.toggle('on',i===k)})}
+sa(0);await w(ck,900);
+for(var k=0;k<3;k++){sa(k);await w(ck,700);var sn=bl[k].querySelector('.sn');await mvTo(ck,st,sn,30);sn.classList.add('hl');await w(ck,500);var li=document.createElement('li');ul.appendChild(li);await typ(ck,li,N[k],35);await w(ck,400)}
+st.querySelector('.notes h4').textContent='✓ 3 платформадан жиналды';chip(st,'✓ Ақпарат жиналды')};
+S.web3=async function(st,ck){
+await w(ck,900);var sv=st.querySelector('.sv');await mvTo(ck,st,sv,30);sv.classList.add('hv');st.querySelector('.pl2').classList.add('show');await w(ck,600);
+var p=st.querySelector('.pp7');await mvTo(ck,st,p,40);p.classList.add('hv');await w(ck,400);p.textContent='☑ Сабақ материалдары';await w(ck,500);
+st.querySelector('.toast').classList.add('show');chip(st,'✓ Бейне тізімге сақталды')};
+S.web4=async function(st,ck){
+var ch=st.querySelectorAll('.wch'),nm=st.querySelector('.wn'),ms=st.querySelector('.wm'),cp=st.querySelector('.wcp span'),sd=st.querySelector('.wsd'),M='Құрметті ата-аналар! Ертең 18:00-де сынып жиналысы.';
+await w(ck,900);
+for(var i=0;i<3;i++){await mvTo(ck,st,ch[i],40);ch.forEach(function(c){c.classList.remove('on')});ch[i].classList.add('on');nm.textContent=ch[i].dataset.n;ms.innerHTML='';cp.textContent='';await w(ck,400);
+await mvTo(ck,st,st.querySelector('.wcp'),40);await typ(ck,cp,M,20);await mvTo(ck,st,sd,10);sd.classList.add('press');await w(ck,200);sd.classList.remove('press');
+cp.textContent='';ms.innerHTML='<div class="out">'+M+' <i>✓✓</i></div>';chip(st,'● '+(i+1)+'/3 чатқа жіберілді');await w(ck,600)}
+chip(st,'✓ Хабарлама 3 чатқа жіберілді')};
+S.gm1=async function(st,ck){
+var q=st.querySelectorAll('.qa.q'),a=st.querySelectorAll('.qa.a .at'),A=['20 желтоқсанда, сағат 9:00-де мектептен шығамыз.','3000 теңге, 15 желтоқсанға дейін төленеді.','Иә, жеңіл тағам мен су алыңыздар.'];
+await w(ck,900);await mvTo(ck,st,st.querySelector('.gm.on'),40);
+for(var i=0;i<3;i++){await w(ck,500);q[i].classList.add('show');await w(ck,900);a[i].parentNode.classList.add('show');await typ(ck,a[i],A[i],30)}
+chip(st,'✓ 3 сұраққа жауап жазылды')};
+var sc={};
+document.querySelectorAll('[data-s]').forEach(function(s){var st=s.querySelector('.st');sc[s.dataset.s]={st:st,init:st.innerHTML,id:0}});
+function start(n){var o=sc[n];o.id++;var id=o.id;o.st.innerHTML=o.init;S[n](o.st,function(){if(o.id!==id)throw 0}).catch(function(){})}
+function stop(n){var o=sc[n];o.id++;o.st.innerHTML=o.init}
+document.querySelectorAll('.rp').forEach(function(b){b.addEventListener('click',function(){start(b.dataset.r)})});
+var sl=[].slice.call(document.querySelectorAll('.slide')),cur=-1,pg=document.getElementById('pg'),pb=document.getElementById('pb');
+function go(i){i=Math.max(0,Math.min(sl.length-1,i));if(i===cur)return;
+if(cur>=0&&sl[cur].dataset.s)stop(sl[cur].dataset.s);
+sl.forEach(function(s,k){s.classList.toggle('on',k===i);s.classList.toggle('past',k<i)});
+cur=i;pg.textContent=(i+1)+' / '+sl.length;pb.style.width=((i+1)/sl.length*100)+'%';
+try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+sl[i].scrollTop=0;if(sl[i].dataset.s)start(sl[i].dataset.s)}
+document.getElementById('nx').onclick=function(){go(cur+1)};
+document.getElementById('pv').onclick=function(){go(cur-1)};
+document.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}});
+var tx=0,ty=0;document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dy)<60)go(cur+(dx<0?1:-1))},{passive:true});
+var m=/^#s(\d+)$/.exec(location.hash);go(m?+m[1]-1:0);
+window.addEventListener('hashchange',function(){var m=/^#s(\d+)$/.exec(location.hash);if(m)go(+m[1]-1)});
+</script>
+</body></html>
